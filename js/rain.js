@@ -14,11 +14,12 @@
     { key: 'almost', label: 'times you hovered over one number without clicking it',
       touch: { label: 'times you tapped and missed a number' },
       storyTitle: 'Why people do what they do',
-      storyBody: 'Psychology at UC San Diego. I still use it, in data and in design.' },
+      storyBody: 'Did I mention I studied psychology at UC San Diego? I try to apply it to everything I do :D' },
     { key: 'away', label: 'times you left this tab and came back',
       touch: { label: 'times you left and came back' },
       storyTitle: 'Where I’ve been',
-      storyBody: 'Shenzhen, San Diego, Chicago, Houston. Next: wherever the right team is.' },
+      storyBody: 'I’ve traveled to 40+ countries and lived in four U.S. cities: Boston, San Diego, Chicago and Houston. I like a life with change in it.',
+      storyBodyBack: ' Maybe you can bring me back to one of them too! It’d be my first time :D' },
     { key: 'side', label: 'of your time spent on the left half of the screen',
       touch: { label: 'of your taps that landed on the left half' },
       storyTitle: 'What people do vs. what they say',
@@ -26,8 +27,8 @@
       link: { href: 'steam.html', text: 'see the project →' } },
     { key: 'still', label: 'seconds since your mouse last moved',
       touch: { label: 'seconds since you last touched the screen' },
-      storyTitle: 'An app about focus',
-      storyBody: 'I taught myself Figma to design a gamified focus app. Every screen is mine.' }
+      storyTitle: 'Always on the move',
+      storyBody: 'My mouse and my mind are always on the move! I learn fast and focus well. This is my first website, and I learned and designed every screen of it. Hope you’re liking what you see :D' }
   ];
   function pick(st, field) { return (TOUCH && st.touch && st.touch[field]) || st[field]; }
 
@@ -109,9 +110,9 @@
     if (TOUCH) {
       var sideLine;
       if (!sideTicks) sideLine = 'Tap around first.';
-      else if (sidePct > 55) sideLine = 'You lean left.';
-      else if (sidePct < 45) sideLine = 'You lean right.';
-      else sideLine = 'Dead even.';
+      else if (sidePct > 55) sideLine = 'You lean left. You never said so, but you didn’t have to.';
+      else if (sidePct < 45) sideLine = 'You lean right. You never said so, but you didn’t have to.';
+      else sideLine = 'Dead even. You never said so, but you didn’t have to.';
       var missLine = misses >= 2 ? 'They’re slippery, I know.'
         : misses === 1 ? 'Happens to everyone.' : 'Steady thumbs.';
       return {
@@ -127,9 +128,9 @@
     Object.keys(hovers).forEach(function (k) { if (!clicked[k] && hovers[k] > almost) almost = hovers[k]; });
     var sideLineM;
     if (!sideTicks) sideLineM = 'Move around first.';
-    else if (sidePct > 55) sideLineM = 'You lean left.';
-    else if (sidePct < 45) sideLineM = 'You lean right.';
-    else sideLineM = 'Dead even.';
+    else if (sidePct > 55) sideLineM = 'You lean left. You never said so, but you didn’t have to.';
+    else if (sidePct < 45) sideLineM = 'You lean right. You never said so, but you didn’t have to.';
+    else sideLineM = 'Dead even. You never said so, but you didn’t have to.';
     return {
       dist: { value: px.toLocaleString('en-US'), px: px, line: 'That’s ' + distance + ' of looking around.' },
       almost: { value: String(almost), line: almost >= 2 ? 'I won’t say which one.' : 'No hesitating yet.' },
@@ -293,7 +294,7 @@
       document.getElementById('cardValue').textContent = r[st.key].value;
       document.getElementById('cardLine').textContent = r[st.key].line + (st.key === 'dist' && r.dist.px > 0 ? moreLine() : '');
       document.getElementById('storyTitle').textContent = st.storyTitle;
-      document.getElementById('storyBody').textContent = st.storyBody;
+      document.getElementById('storyBody').textContent = st.storyBody + (st.storyBodyBack && away > 0 ? st.storyBodyBack : '');
       var a = document.getElementById('storyLink');
       if (st.link) { a.href = st.link.href; a.textContent = st.link.text; a.hidden = false; }
       else { a.hidden = true; }
