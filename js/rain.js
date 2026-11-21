@@ -10,7 +10,7 @@
     { key: 'dist', label: 'pixels your mouse has traveled',
       touch: { label: 'pixels your thumb has traveled' },
       storyTitle: 'The script that types for me',
-      storyBody: 'Why do it yourself when the mouse can move for you? I like automating the tedious, repetitive stuff so people can focus on what matters, like growing the business. So I wrote AutoHotkey scripts that type hundreds of invoices into the database, then had another AI agent check them against the invoices and bank records.' },
+      storyBody: 'Why do it yourself when the mouse can move for you? I automate the tedious stuff so people can focus on growing the business, like scripts that type in hundreds of invoices, checked by an AI agent against the bank records.' },
     { key: 'almost', label: 'times you hovered over one number without clicking it',
       touch: { label: 'times you tapped and missed a number' },
       storyTitle: 'Why people do what they do',
