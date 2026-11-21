@@ -1,4 +1,4 @@
-// The pile-up: once all six numbers are found, the rain stops and everything falls into a heap.
+// The pile-up: once every number are found, the rain stops and everything falls into a heap.
 // Uses Matter.js (loaded only when needed). Visitors can grab and fling numbers, but nobody is told to.
 // Touching the pile is counted once, anonymously, so later we can say what share of visitors played with it.
 (function () {

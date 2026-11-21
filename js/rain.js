@@ -10,11 +10,7 @@
     { key: 'dist', label: 'pixels your mouse has traveled',
       touch: { label: 'pixels your thumb has traveled' },
       storyTitle: 'The script that types for me',
-      storyBody: 'I built an AutoHotkey script that enters oil & gas invoices on its own, then stops so a person can check the totals. The team’s review: “damn, that’s cool.”' },
-    { key: 'look', label: 'seconds you looked before moving',
-      touch: { label: 'seconds you looked before touching anything' },
-      storyTitle: 'Look before you click',
-      storyBody: 'I write small Python checks that catch bad data before anything runs.' },
+      storyBody: 'Why do it yourself when the mouse can move for you? I like automating the tedious, repetitive stuff so people can focus on what matters, like AutoHotkey scripts that type hundreds of invoices into the database, then another AI agent that checks them against the invoices and bank records.' },
     { key: 'almost', label: 'times you hovered over one number without clicking it',
       touch: { label: 'times you tapped and missed a number' },
       storyTitle: 'Why people do what they do',
@@ -106,7 +102,6 @@
     // a CSS pixel is about 0.26 mm on a desktop monitor and about 0.16 mm on a phone
     var meters = px * (TOUCH ? 0.00016 : 0.0002646);
     var distance = meters >= 1 ? 'about ' + meters.toFixed(1) + ' meters' : (function (cm) { return 'about ' + cm + (cm === 1 ? ' centimeter' : ' centimeters'); })(Math.max(1, Math.round(meters * 100)));
-    var lookSecs = ((firstMove || now) - t0) / 1000;
     var stillSecs = (lastMove ? now - lastMove : now - t0) / 1000;
     var sidePct = sideTicks ? Math.round(leftTicks / sideTicks * 100) : 50;
     var awayLine = away > 0 ? 'You came back. Glad you did.' : 'You haven’t left once.';
@@ -121,7 +116,6 @@
         : misses === 1 ? 'Happens to everyone.' : 'Steady thumbs.';
       return {
         dist: { value: px.toLocaleString('en-US'), px: px, line: px > 0 ? 'That’s ' + distance + ' of looking around.' : 'Try dragging your thumb around.' },
-        look: { value: lookSecs.toFixed(1), line: firstMove ? (lookSecs >= 2 ? 'You looked before you leapt.' : 'You dove right in.') : 'Still looking.' },
         almost: { value: String(misses), line: missLine },
         away: { value: String(away), line: awayLine },
         side: { value: sidePct + '%', line: sideLine },
@@ -138,7 +132,6 @@
     else sideLineM = 'Dead even.';
     return {
       dist: { value: px.toLocaleString('en-US'), px: px, line: 'That’s ' + distance + ' of looking around.' },
-      look: { value: lookSecs.toFixed(1), line: firstMove ? (lookSecs >= 2 ? 'You looked before you leapt.' : 'You dove right in.') : 'Still looking.' },
       almost: { value: String(almost), line: almost >= 2 ? 'I won’t say which one.' : 'No hesitating yet.' },
       away: { value: String(away), line: awayLine },
       side: { value: sidePct + '%', line: sideLineM },
@@ -245,10 +238,10 @@
     if (!piled && Object.keys(opened).length === STATS.length && window.startPileup) pileUp();
   }
 
-  // ---------- the pile-up (after all six are found) ----------
+  // ---------- the pile-up (after every number is found) ----------
   function pileUp() {
     piled = true;
-    track('pile/started', 'all six found, pile-up started (' + MODE + ')');
+    track('pile/started', 'all numbers found, pile-up started (' + MODE + ')');
     document.getElementById('stage').classList.add('piled');
     window.startPileup({
       stage: document.getElementById('stage'),
