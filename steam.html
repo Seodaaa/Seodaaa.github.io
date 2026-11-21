@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/project.css">
 <script data-goatcounter="https://seoda.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -109,7 +110,7 @@
       if (+v.dataset.left > 60) {
         v.style.left = 'calc(' + v.dataset.left + '% - 8px)';
         v.style.transform = 'translate(-100%, -50%)';
-        if (!f.classList.contains('soft')) v.style.color = '#fff';
+        if (!f.classList.contains('soft')) v.style.color = 'var(--paper)';
       } else {
         v.style.left = 'calc(' + v.dataset.left + '% + 8px)';
       }
@@ -145,5 +146,6 @@
   show('volume');
 })();
 </script>
+<script src="js/chain.js"></script>
 </body>
 </html>

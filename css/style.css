@@ -54,8 +54,8 @@ button { font-family: inherit; }
   transition: transform .15s ease;
 }
 .btn:hover { transform: translate(-2px, -2px); color: var(--ink); }
-.btn.dark { color: #fff; background: var(--ink); }
-.btn.dark:hover { color: #fff; }
+.btn.dark { color: var(--paper); background: var(--ink); }
+.btn.dark:hover { color: var(--paper); }
 .btn.quiet { color: var(--muted); }
 
 .arrow { height: 15px; width: auto; vertical-align: -2px; }
@@ -63,3 +63,32 @@ button { font-family: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- dark mode (switched by the pull chain) ---------- */
+html[data-theme="dark"] { --ink: #ececec; --muted: #a8a8a8; --soft: #8a8a8a; --line: #2c2c2c; --noise: #3d3d3d; --paper: #121212; }
+html[data-theme="dark"] img:not(.keep-color) { filter: invert(1) hue-rotate(180deg); }
+html, body { transition: background-color .5s, color .5s; }
+
+/* ---------- the pull chain, bulb and maintenance guy ---------- */
+.lamp-layer { position: fixed; inset: 0; z-index: 50; pointer-events: none; overflow: hidden; }
+.chain { position: absolute; top: -210px; left: 50%; margin-left: -12px; width: 24px; display: flex; justify-content: center; cursor: grab; touch-action: none; outline: none; pointer-events: auto; }
+.chain:active { cursor: grabbing; }
+.chain .sway { display: flex; flex-direction: column; align-items: center; transform-origin: 50% 0; animation: sway 5s ease-in-out infinite; }
+.chain.held .sway { animation-play-state: paused; }
+@keyframes sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+.chain i { display: block; width: 6px; height: 9px; margin-top: -2px; border: 1.5px solid var(--ink); border-radius: 50%; }
+.chain i:nth-child(even) { width: 2px; }
+.chain b { display: block; width: 14px; height: 14px; margin-top: -1px; border-radius: 50%; background: var(--ink); }
+.chain:focus-visible b { outline: 2px solid var(--ink); outline-offset: 3px; }
+.flash { position: fixed; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+.bulb { position: absolute; left: 0; top: 0; width: 34px; height: 50px; pointer-events: none; overflow: visible; }
+.bulb path, .bulb line { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bulb.ready { pointer-events: auto; cursor: pointer; }
+.walker { position: absolute; left: 0; top: 0; width: 44px; height: 84px; overflow: visible; }
+.walker path, .walker line, .walker circle { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.walker .hat { fill: var(--ink); }
+.walker .eye { fill: var(--ink); stroke: none; transition: transform .25s; }
+.walker.look .eye { transform: translateX(2px) translateY(1px); }
+.bubble { position: absolute; left: 0; top: 0; font-size: 12px; padding: 5px 9px; border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink); border-radius: 12px; white-space: nowrap; }
+@media (max-width: 560px) { .chain { left: 58%; } }
+html[data-theme="dark"] .hl::before, html[data-theme="dark"] .dot[aria-pressed="true"] span { opacity: .45; }

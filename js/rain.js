@@ -20,9 +20,9 @@
       storyTitle: 'Where I’ve been',
       storyBody: 'I’ve traveled to 40+ countries and lived in four U.S. cities: Boston, San Diego, Chicago and Houston. I like a life with change in it.',
       storyBodyBack: ' Maybe you can bring me back to one of them too! It’d be my first time.' },
-    { key: 'side', label: 'of your time spent on the left half of the screen',
-      touch: { label: 'of your taps that landed on the left half' },
-      storyTitle: 'What people do vs. what they say',
+    { key: 'noise', label: 'numbers you clicked that weren’t about you',
+      touch: { label: 'numbers you tapped that weren’t about you' },
+      storyTitle: 'Finding the signal',
       storyBody: 'In Steam data, how many people reviewed a game predicted revenue better than what they wrote.',
       link: { href: 'steam.html', text: 'see the project →' } },
     { key: 'still', label: 'seconds since your mouse last moved',
@@ -30,6 +30,8 @@
       storyTitle: 'Always on the move',
       storyBody: 'My mouse and my mind are always on the move! I learn fast and focus well. This is my first website, and I learned and designed every screen of it. Hope you’re liking what you see :D' }
   ];
+  // on phones a missed tap is the same thing as tapping a number that isn't about you, so one card covers it
+  if (TOUCH) STATS = STATS.filter(function (st) { return st.key !== 'almost'; });
   function pick(st, field) { return (TOUCH && st.touch && st.touch[field]) || st[field]; }
 
   var rain = document.getElementById('rain');
@@ -41,7 +43,7 @@
   var t0 = Date.now();
   var dist = 0, last = null, firstMove = null, lastMove = null, mx = null;
   var leftTicks = 0, sideTicks = 0, away = 0, wasHidden = false;
-  var hovers = {}, clicked = {}, misses = 0, touching = false, gesture = null;
+  var hovers = {}, clicked = {}, misses = 0, noiseClicks = 0, touching = false, gesture = null;
   var openIndex = null, reportOpen = false, piled = false;
 
   function touched() {
@@ -85,6 +87,12 @@
     }, { passive: true });
     document.addEventListener('touchcancel', function () { touching = false; }, { passive: true });
   }
+  if (!TOUCH) {
+    rain.addEventListener('click', function (e) {
+      if (piled || openIndex !== null || reportOpen || e.target.closest('.live')) return;
+      noiseClicks += 1;
+    });
+  }
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) wasHidden = true;
     else if (wasHidden) { wasHidden = false; away += 1; }
@@ -95,6 +103,12 @@
     var left = STATS.length - Object.keys(opened || {}).length;
     if (left <= 0) return ' You’ve seen all ' + STATS.length + '.';
     return ' ' + (left === 1 ? 'One more is hiding in the rain.' : left + ' more are hiding in the rain.');
+  }
+
+  function noiseLine(n) {
+    if (n === 0) return 'None yet. You only go for the real ones.';
+    if (n === 1) return 'Just one. That one was rain.';
+    return 'Those were just rain.';
   }
 
   function readings() {
@@ -108,34 +122,24 @@
     var awayLine = away > 0 ? 'You came back. Glad you did.' : 'You haven’t left once.';
 
     if (TOUCH) {
-      var sideLine;
-      if (!sideTicks) sideLine = 'Tap around first.';
-      else if (sidePct > 55) sideLine = 'Mostly on the left side of the screen.';
-      else if (sidePct < 45) sideLine = 'Mostly on the right side of the screen.';
-      else sideLine = 'Right down the middle.';
       var missLine = misses >= 2 ? 'They’re slippery, I know.'
         : misses === 1 ? 'Happens to everyone.' : 'Steady thumbs.';
       return {
         dist: { value: px.toLocaleString('en-US'), px: px, line: px > 0 ? 'That’s ' + distance + ' of looking around.' : 'Try dragging your thumb around.' },
         almost: { value: String(misses), line: missLine },
         away: { value: String(away), line: awayLine },
-        side: { value: sidePct + '%', line: sideLine },
+        noise: { value: String(misses), line: noiseLine(misses) },
         still: { value: stillSecs.toFixed(1), line: touching || stillSecs < 1 ? 'Busy thumbs.' : 'Probably reading this.' }
       };
     }
 
     var almost = 0;
     Object.keys(hovers).forEach(function (k) { if (!clicked[k] && hovers[k] > almost) almost = hovers[k]; });
-    var sideLineM;
-    if (!sideTicks) sideLineM = 'Move around first.';
-    else if (sidePct > 55) sideLineM = 'Mostly on the left side of the screen.';
-    else if (sidePct < 45) sideLineM = 'Mostly on the right side of the screen.';
-    else sideLineM = 'Right down the middle.';
     return {
       dist: { value: px.toLocaleString('en-US'), px: px, line: 'That’s ' + distance + ' of looking around.' },
       almost: { value: String(almost), line: almost >= 2 ? 'I won’t say which one.' : 'No hesitating yet.' },
       away: { value: String(away), line: awayLine },
-      side: { value: sidePct + '%', line: sideLineM },
+      noise: { value: String(noiseClicks), line: noiseLine(noiseClicks) },
       still: { value: stillSecs.toFixed(1), line: stillSecs < 1 ? 'Busy hands.' : 'Probably reading this.' }
     };
   }
@@ -258,6 +262,8 @@
       },
       onSettled: function () {
         var el = document.getElementById('found');
+        var words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'];
+        el.querySelector('h1').textContent = 'You found all ' + (words[STATS.length] || STATS.length) + '.';
         el.classList.add('show');
         var first = el.querySelector('a');
         if (first) first.focus({ preventScroll: true });
