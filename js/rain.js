@@ -19,7 +19,7 @@
       touch: { label: 'times you left and came back' },
       storyTitle: 'Where I’ve been',
       storyBody: 'I’ve traveled to 40+ countries and lived in four U.S. cities: Boston, San Diego, Chicago and Houston. I like a life with change in it.',
-      storyBodyBack: ' Maybe you can bring me back to one of them too! It’d be my first time :D' },
+      storyBodyBack: ' Maybe you can bring me back to one of them too! It’d be my first time.' },
     { key: 'side', label: 'of your time spent on the left half of the screen',
       touch: { label: 'of your taps that landed on the left half' },
       storyTitle: 'What people do vs. what they say',
@@ -94,7 +94,7 @@
   function moreLine() {
     var left = STATS.length - Object.keys(opened || {}).length;
     if (left <= 0) return ' You’ve seen all ' + STATS.length + '.';
-    return ' Liking what you see? ' + (left === 1 ? 'One more is waiting.' : left + ' more are waiting.');
+    return ' ' + (left === 1 ? 'One more is hiding in the rain.' : left + ' more are hiding in the rain.');
   }
 
   function readings() {
