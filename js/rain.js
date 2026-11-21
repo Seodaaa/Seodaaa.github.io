@@ -4,45 +4,34 @@
 (function () {
   var TOUCH = !!(window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches);
 
-  // bridge = why this number reminds me of the story; link is optional
-  // `touch` holds the phone version of a stat's label/bridge when it differs
+  // link is optional
+  // `touch` holds the phone version of a label when it differs
   var STATS = [
     { key: 'dist', label: 'pixels your mouse has traveled',
-      // {dist} is replaced with the visitor's live pixel count
-      bridge: 'You’ve moved your mouse {dist} pixels to get here. At work, I taught a script to do the moving for me.',
-      touch: { label: 'pixels your thumb has traveled',
-               bridge: 'You’ve moved your thumb {dist} pixels to get here. At work, I taught a script to do the moving for me.',
-               bridgeZero: 'You got here without moving your thumb at all. At work, I taught a script to do the moving for me too.' },
+      touch: { label: 'pixels your thumb has traveled' },
       storyTitle: 'The script that types for me',
-      storyBody: 'Entering invoices into an oil & gas accounting system meant hours of clicking and typing. I built a little AutoHotkey script, with a lot of AI help, that types them in on its own, then stops so a person can check the totals before anything is saved. When I showed it to the team, the reaction was basically “damn, that’s cool.”' },
+      storyBody: 'I built an AutoHotkey script that enters oil & gas invoices on its own, then stops so a person can check the totals. The team’s review: “damn, that’s cool.”' },
     { key: 'look', label: 'seconds you looked before moving',
       touch: { label: 'seconds you looked before touching anything' },
-      bridge: 'Looking before acting is how I build things too.',
       storyTitle: 'Look before you click',
-      storyBody: 'At work I built small Python tools that check the data before anything runs, so problems get caught first instead of cleaned up later.',
-      link: { href: 'work.html', text: 'more about my work →' } },
+      storyBody: 'I write small Python checks that catch bad data before anything runs.' },
     { key: 'almost', label: 'times you hovered over one number without clicking it',
-      bridge: 'Hesitation is data. It’s what got me into psychology.',
-      touch: { label: 'times you tapped and missed a number',
-               bridge: 'Misses are data too. Figuring out what people meant to do is what got me into psychology.' },
+      touch: { label: 'times you tapped and missed a number' },
       storyTitle: 'Why people do what they do',
-      storyBody: 'I studied psychology at UC San Diego to understand why people pause, choose or walk away. I still use it, whether I’m reading customer data or designing something people will actually enjoy using.' },
+      storyBody: 'Psychology at UC San Diego. I still use it, in data and in design.' },
     { key: 'away', label: 'times you left this tab and came back',
       touch: { label: 'times you left and came back' },
-      bridge: 'Leaving and coming back is kind of my story too.',
       storyTitle: 'Where I’ve been',
-      storyBody: 'Shenzhen, San Diego for psychology, Chicago for Booth, now Houston. Next stop: wherever the right team is.' },
+      storyBody: 'Shenzhen, San Diego, Chicago, Houston. Next: wherever the right team is.' },
     { key: 'side', label: 'of your time spent on the left half of the screen',
       touch: { label: 'of your taps that landed on the left half' },
-      bridge: 'I’m reading what you do, not what you’d tell me. One of my projects found the same thing about games.',
       storyTitle: 'What people do vs. what they say',
-      storyBody: 'Using Steam, SteamSpy and IGDB data, we tested what predicts a game’s revenue. How many people reviewed a game mattered more than what they said.',
+      storyBody: 'In Steam data, how many people reviewed a game predicted revenue better than what they wrote.',
       link: { href: 'steam.html', text: 'see the project →' } },
     { key: 'still', label: 'seconds since your mouse last moved',
       touch: { label: 'seconds since you last touched the screen' },
-      bridge: 'Stillness usually means focus. I designed a whole app around that.',
       storyTitle: 'An app about focus',
-      storyBody: 'I taught myself Figma to design a gamified productivity app built on behavioral psychology. It’s small and a little silly, and I made every screen myself.' }
+      storyBody: 'I taught myself Figma to design a gamified focus app. Every screen is mine.' }
   ];
   function pick(st, field) { return (TOUCH && st.touch && st.touch[field]) || st[field]; }
 
@@ -120,40 +109,40 @@
     var lookSecs = ((firstMove || now) - t0) / 1000;
     var stillSecs = (lastMove ? now - lastMove : now - t0) / 1000;
     var sidePct = sideTicks ? Math.round(leftTicks / sideTicks * 100) : 50;
-    var awayLine = away > 0 ? 'You left ' + away + (away === 1 ? ' time' : ' times') + ' and came back. I’m glad you did.' : (TOUCH ? 'You haven’t switched away once. That’s focus.' : 'You haven’t left this tab once. That’s focus.');
+    var awayLine = away > 0 ? 'You came back. Glad you did.' : 'You haven’t left once.';
 
     if (TOUCH) {
       var sideLine;
-      if (!sideTicks) sideLine = 'Tap around and I’ll tell you which side you favor.';
-      else if (sidePct > 55) sideLine = 'Mostly left. Left thumb, or just where your eyes went first?';
-      else if (sidePct < 45) sideLine = 'Mostly right. Is your right thumb doing all the work?';
-      else sideLine = 'Almost exactly half and half. Very fair of you.';
-      var missLine = misses >= 2 ? 'You’ve missed ' + misses + ' times. They’re slippery, I know. Every miss tells me what you were aiming for.'
-        : misses === 1 ? 'One miss. Happens to everyone.' : 'Not a single miss. Steady thumbs.';
+      if (!sideTicks) sideLine = 'Tap around first.';
+      else if (sidePct > 55) sideLine = 'You lean left.';
+      else if (sidePct < 45) sideLine = 'You lean right.';
+      else sideLine = 'Dead even.';
+      var missLine = misses >= 2 ? 'They’re slippery, I know.'
+        : misses === 1 ? 'Happens to everyone.' : 'Steady thumbs.';
       return {
-        dist: { value: px.toLocaleString('en-US'), px: px, line: px > 0 ? 'That’s ' + distance + ' of looking around.' + moreLine() : 'Your thumb hasn’t slid anywhere yet. Try dragging it around and watch this change.' },
-        look: { value: lookSecs.toFixed(1), line: firstMove ? (lookSecs >= 2 ? 'You looked before you tapped. I respect that.' : 'You dove right in. I respect that too.') : 'You haven’t touched anything yet. Taking it all in?' },
+        dist: { value: px.toLocaleString('en-US'), px: px, line: px > 0 ? 'That’s ' + distance + ' of looking around.' : 'Try dragging your thumb around.' },
+        look: { value: lookSecs.toFixed(1), line: firstMove ? (lookSecs >= 2 ? 'You looked before you leapt.' : 'You dove right in.') : 'Still looking.' },
         almost: { value: String(misses), line: missLine },
         away: { value: String(away), line: awayLine },
         side: { value: sidePct + '%', line: sideLine },
-        still: { value: stillSecs.toFixed(1), line: touching || stillSecs < 1 ? 'You’re touching the screen right now. Busy thumbs.' : 'This counts up while you hold still. Right now you’re probably reading this sentence.' }
+        still: { value: stillSecs.toFixed(1), line: touching || stillSecs < 1 ? 'Busy thumbs.' : 'Probably reading this.' }
       };
     }
 
     var almost = 0;
     Object.keys(hovers).forEach(function (k) { if (!clicked[k] && hovers[k] > almost) almost = hovers[k]; });
     var sideLineM;
-    if (!sideTicks) sideLineM = 'Move your mouse around and I’ll tell you which side you favor.';
-    else if (sidePct > 55) sideLineM = 'You lean left. Maybe that’s where your eyes went first.';
-    else if (sidePct < 45) sideLineM = 'You lean right. Right-handed mouse, or just a little contrarian?';
-    else sideLineM = 'Almost exactly half and half. Very fair of you.';
+    if (!sideTicks) sideLineM = 'Move around first.';
+    else if (sidePct > 55) sideLineM = 'You lean left.';
+    else if (sidePct < 45) sideLineM = 'You lean right.';
+    else sideLineM = 'Dead even.';
     return {
-      dist: { value: px.toLocaleString('en-US'), px: px, line: 'That’s ' + distance + ' of looking around.' + moreLine() },
-      look: { value: lookSecs.toFixed(1), line: firstMove ? (lookSecs >= 2 ? 'You looked before you leapt. I respect that.' : 'You dove right in. I respect that too.') : 'You still haven’t moved your mouse. Taking it all in?' },
-      almost: { value: String(almost), line: almost >= 2 ? 'There’s a number you hovered over ' + almost + ' times without clicking. Curious but cautious? I won’t tell you which one.' : 'You haven’t hesitated over any number yet. Decisive.' },
+      dist: { value: px.toLocaleString('en-US'), px: px, line: 'That’s ' + distance + ' of looking around.' },
+      look: { value: lookSecs.toFixed(1), line: firstMove ? (lookSecs >= 2 ? 'You looked before you leapt.' : 'You dove right in.') : 'Still looking.' },
+      almost: { value: String(almost), line: almost >= 2 ? 'I won’t say which one.' : 'No hesitating yet.' },
       away: { value: String(away), line: awayLine },
       side: { value: sidePct + '%', line: sideLineM },
-      still: { value: stillSecs.toFixed(1), line: stillSecs < 1 ? 'You’re moving right now. Busy hands.' : 'This counts up whenever you stop moving. Right now you’re probably reading this sentence.' }
+      still: { value: stillSecs.toFixed(1), line: stillSecs < 1 ? 'Busy hands.' : 'Probably reading this.' }
     };
   }
 
@@ -307,12 +296,9 @@
     });
     if (openIndex !== null) {
       var st = STATS[openIndex];
-      var bridge = pick(st, 'bridge');
-      if (TOUCH && st.touch && st.touch.bridgeZero && r.dist.px < 40) bridge = st.touch.bridgeZero;
       document.getElementById('cardLabel').textContent = pick(st, 'label');
       document.getElementById('cardValue').textContent = r[st.key].value;
-      document.getElementById('cardLine').textContent = r[st.key].line;
-      document.getElementById('storyBridge').textContent = bridge.replace('{dist}', r.dist.value);
+      document.getElementById('cardLine').textContent = r[st.key].line + (st.key === 'dist' && r.dist.px > 0 ? moreLine() : '');
       document.getElementById('storyTitle').textContent = st.storyTitle;
       document.getElementById('storyBody').textContent = st.storyBody;
       var a = document.getElementById('storyLink');
