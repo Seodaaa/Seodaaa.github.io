@@ -110,9 +110,9 @@
     if (TOUCH) {
       var sideLine;
       if (!sideTicks) sideLine = 'Tap around first.';
-      else if (sidePct > 55) sideLine = 'You lean left. You never said so, but you didn’t have to.';
-      else if (sidePct < 45) sideLine = 'You lean right. You never said so, but you didn’t have to.';
-      else sideLine = 'Dead even. You never said so, but you didn’t have to.';
+      else if (sidePct > 55) sideLine = 'Mostly on the left side of the screen.';
+      else if (sidePct < 45) sideLine = 'Mostly on the right side of the screen.';
+      else sideLine = 'Right down the middle.';
       var missLine = misses >= 2 ? 'They’re slippery, I know.'
         : misses === 1 ? 'Happens to everyone.' : 'Steady thumbs.';
       return {
@@ -128,9 +128,9 @@
     Object.keys(hovers).forEach(function (k) { if (!clicked[k] && hovers[k] > almost) almost = hovers[k]; });
     var sideLineM;
     if (!sideTicks) sideLineM = 'Move around first.';
-    else if (sidePct > 55) sideLineM = 'You lean left. You never said so, but you didn’t have to.';
-    else if (sidePct < 45) sideLineM = 'You lean right. You never said so, but you didn’t have to.';
-    else sideLineM = 'Dead even. You never said so, but you didn’t have to.';
+    else if (sidePct > 55) sideLineM = 'Mostly on the left side of the screen.';
+    else if (sidePct < 45) sideLineM = 'Mostly on the right side of the screen.';
+    else sideLineM = 'Right down the middle.';
     return {
       dist: { value: px.toLocaleString('en-US'), px: px, line: 'That’s ' + distance + ' of looking around.' },
       almost: { value: String(almost), line: almost >= 2 ? 'I won’t say which one.' : 'No hesitating yet.' },
