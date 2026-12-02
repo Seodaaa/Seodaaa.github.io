@@ -51,6 +51,12 @@
   .rise.in { opacity: 1; transform: none; }
 
 
+
+  /* photos uncover top to bottom while easing out of a slight zoom */
+  .rise .plane img { clip-path: inset(0 0 100% 0); transform: scale(1.12); transition: clip-path 1.4s cubic-bezier(.7,0,.2,1) .15s, transform 1.8s cubic-bezier(.2,.7,.2,1) .15s; }
+  .rise.in .plane img { clip-path: inset(0 0 0 0); transform: scale(1); }
+  .plane .crop { overflow: hidden; }
+  @media (prefers-reduced-motion: reduce) { .rise .plane img { clip-path: none; transform: none; } }
   .row { display: flex; flex-wrap: wrap; gap: 12px; }
 
   @media (max-width: 820px) {
@@ -77,7 +83,7 @@
       <p>Thank you for taking your time to learn a bit more about me! If you’d rather just see what I’ve done, it’s all on the work page.</p>
       <a class="link" href="work.html">See my work →</a>
     </div>
-    <div class="shot plane"><figure data-tilt><img src="assets/skye.jpg" alt="Portrait of Skye Huang" width="900" height="900"><figcaption><span>Skye</span><span>Houston, TX</span></figcaption></figure></div>
+    <div class="shot plane"><figure data-tilt><div class="crop"><img src="assets/skye.jpg" alt="Portrait of Skye Huang" width="900" height="900"></div><figcaption><span>Skye</span><span>Houston, TX</span></figcaption></figure></div>
   </section>
 
   <section class="flip rise">
@@ -87,7 +93,7 @@
       <p>The first person you should meet isn’t me, it’s my cat Sammy! He’s 5 and from San Diego, CA. I adopted him when he was 10 months old. He was a <strong>car engine baby</strong>.</p>
       <p>He’s since moved two states with me (Chicago, IL and Houston, TX). He’s a happy boy and follows me everywhere around the apartment.</p>
     </div>
-    <div class="shot plane"><figure data-tilt><img src="assets/sammy.jpg" alt="Sammy, a grey and white cat, loafing on a white mat" width="900" height="932"><figcaption><span>Sammy</span><span>Age 5</span></figcaption></figure></div>
+    <div class="shot plane"><figure data-tilt><div class="crop"><img src="assets/sammy.jpg" alt="Sammy, a grey and white cat, loafing on a white mat" width="900" height="932"></div><figcaption><span>Sammy</span><span>Age 5</span></figcaption></figure></div>
   </section>
 
   <section class="rise">
@@ -98,7 +104,7 @@
       <p>I love playing guitar, dancing, and playing games when I’m free.</p>
       <p class="aside">Add me on Steam if you play FPS games! (Oh wait, I forgot you’re here because you might want to recruit me.)</p>
     </div>
-    <div class="shot plane"><figure data-tilt><img src="assets/skye-grad.jpg" alt="Skye at her University of Chicago graduation" width="800" height="1240"><figcaption><span>Graduation</span><span>Chicago, 2026</span></figcaption></figure></div>
+    <div class="shot plane"><figure data-tilt><div class="crop"><img src="assets/skye-grad.jpg" alt="Skye at her University of Chicago graduation" width="800" height="1240"></div><figcaption><span>Graduation</span><span>Chicago, 2026</span></figcaption></figure></div>
   </section>
 
   <section class="wide rise">
@@ -123,9 +129,32 @@
 
 <script>
 (function () {
+
+  // headlines start as digits and resolve into words, left to right
+  var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function scramble(el) {
+    if (REDUCED || el.dataset.done) return; el.dataset.done = '1';
+    var nodes = [];
+    (function walk(n) { n.childNodes.forEach(function (c) { if (c.nodeType === 3) nodes.push({ n: c, t: c.textContent }); else walk(c); }); })(el);
+    var total = nodes.reduce(function (a, o) { return a + o.t.length; }, 0), t0 = performance.now(), dur = 700 + total * 22;
+    el.style.minHeight = el.offsetHeight + 'px';
+    (function tick(now) {
+      var k = Math.min(1, (now - t0) / dur), shown = Math.floor(k * total), seen = 0;
+      nodes.forEach(function (o) {
+        var out = '';
+        for (var i = 0; i < o.t.length; i++, seen++) {
+          var c = o.t[i];
+          out += (seen < shown || c === ' ' || c === '.' || c === ',') ? c : String(Math.floor(Math.random() * 10));
+        }
+        o.n.textContent = out;
+      });
+      if (k < 1) requestAnimationFrame(tick); else el.style.minHeight = '';
+    })(t0);
+  }
+
   // sections rise in once as they scroll into view
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); e.target.querySelectorAll('h1, h2').forEach(scramble); io.unobserve(e.target); } });
   }, { threshold: 0.15 }) : null;
   document.querySelectorAll('.rise').forEach(function (el) { io ? io.observe(el) : el.classList.add('in'); });
 
