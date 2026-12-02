@@ -23,7 +23,7 @@
     { key: 'noise', label: 'numbers you clicked that weren’t about you',
       touch: { label: 'numbers you tapped that weren’t about you' },
       storyTitle: 'Bad reviews, big money',
-      storyBody: 'I kept seeing reviews like “There should be a disease named after this game,” from someone with 734 hours in it. And those games still made so, so much money. I love weird connections like that, so I dug into it with data. Turns out how many people reviewed a game said way more about its revenue than what they actually wrote.',
+      storyBody: 'I kept seeing Steam reviews like “Not Recommended: There should be a disease named after this game,” from someone with 734 hours in it. And those games still made so, so much money. I love weird connections like that, so I dug into it with data. Turns out how many people reviewed a game said way more about its revenue than what they actually wrote.',
       link: { href: 'steam.html', text: 'see the project →' } },
     { key: 'still', label: 'seconds since your mouse last moved',
       touch: { label: 'seconds since you last touched the screen' },
