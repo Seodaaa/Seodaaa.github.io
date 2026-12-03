@@ -1,20 +1,33 @@
 // One straight path through the whole site, so nobody has to guess where to go next.
-//   01 the rain  ->  02 me  ->  03 work  ->  04 Steam  ->  05 streaming  ->  06 say hi
+//   01 the rain  ->  02 me  ->  03 work (with its two projects inside)  ->  04 say hi
 // Adds: a left rail whose line fills as you scroll (wide screens), a thin progress line (narrow screens),
 // and a footer with the path and big previous / next links.
 (function () {
-  var PATH = [
-    { n: '01', t: 'the rain', href: 'index.html', file: 'index.html' },
-    { n: '02', t: 'me', href: 'about.html', file: 'about.html' },
-    { n: '03', t: 'work', href: 'work.html', file: 'work.html' },
-    { n: '04', t: 'Steam', href: 'steam.html', file: 'steam.html' },
-    { n: '05', t: 'streaming', href: 'streaming.html', file: 'streaming.html' },
-    { n: '06', t: 'say hi', href: 'work.html#contact', file: null }
+  // the four stops; "work" holds the two project pages in a small dropdown
+  var STOPS = [
+    { n: '01', t: 'the rain', href: 'index.html' },
+    { n: '02', t: 'me', href: 'about.html' },
+    { n: '03', t: 'work', href: 'work.html', sub: [
+      { n: '03', t: 'work', href: 'work.html' },
+      { n: '03.1', t: 'Steam', href: 'steam.html' },
+      { n: '03.2', t: 'streaming', href: 'streaming.html' }
+    ] },
+    { n: '04', t: 'say hi', href: 'work.html#contact' }
+  ];
+  // every page in reading order, each tied to the stop it belongs to (for previous / next)
+  var SEQ = [
+    { file: 'index.html', stop: 0, n: '01', t: 'the rain', href: 'index.html' },
+    { file: 'about.html', stop: 1, n: '02', t: 'me', href: 'about.html' },
+    { file: 'work.html', stop: 2, n: '03', t: 'work', href: 'work.html' },
+    { file: 'steam.html', stop: 2, n: '03.1', t: 'Steam', href: 'steam.html' },
+    { file: 'streaming.html', stop: 2, n: '03.2', t: 'streaming', href: 'streaming.html' },
+    { file: null, stop: 3, n: '04', t: 'say hi', href: 'work.html#contact' }
   ];
   var file = (location.pathname.split('/').pop() || 'index.html');
-  var cur = -1;
-  PATH.forEach(function (p, i) { if (p.file === file) cur = i; });
-  if (cur < 1) return;                       // the rain keeps its own flow
+  var at = -1;
+  SEQ.forEach(function (p, i) { if (p.file === file) at = i; });
+  if (at < 1) return;                        // the rain keeps its own flow
+  var cur = SEQ[at].stop;
   document.documentElement.classList.add('flow-' + file.replace('.html', ''));
 
   function link(p, cls, inner) {
@@ -28,12 +41,24 @@
   rail.className = 'flow-rail';
   rail.setAttribute('aria-label', 'path through the site');
   var segs = [];
-  PATH.forEach(function (p, i) {
+  STOPS.forEach(function (p, i) {
     var a = link(p, 'stop' + (i === cur ? ' here' : ''), '<i class="pt"></i><span>' + p.n + '</span>');
-    a.setAttribute('data-t', p.t);
     if (i === cur) a.setAttribute('aria-current', 'page');
-    rail.appendChild(a);
-    if (i < PATH.length - 1) {
+    var item = document.createElement('div'); item.className = 'item';
+    if (p.sub) {
+      var menu = document.createElement('ul'); menu.className = 'menu';
+      p.sub.forEach(function (c) {
+        var li = document.createElement('li');
+        var l = link(c, c.href === file ? 'on' : '', '<em>' + c.n + '</em>' + c.t);
+        li.appendChild(l); menu.appendChild(li);
+      });
+      item.appendChild(a); item.appendChild(menu);
+    } else {
+      a.setAttribute('data-t', p.t);
+      item.appendChild(a);
+    }
+    rail.appendChild(item);
+    if (i < STOPS.length - 1) {
       var s = document.createElement('div'); s.className = 'seg'; s.innerHTML = '<i></i>';
       rail.appendChild(s); segs.push(s.firstChild);
     }
@@ -56,11 +81,11 @@
   onScroll();
 
   // ---- footer: where you are, and straight on to the next one ----
-  var prev = PATH[cur - 1], next = PATH[cur + 1];
+  var prev = SEQ[at - 1], next = SEQ[at + 1];
   var foot = document.createElement('footer');
   foot.className = 'flow';
   var strip = document.createElement('div'); strip.className = 'strip';
-  PATH.forEach(function (p, i) {
+  STOPS.forEach(function (p, i) {
     strip.appendChild(link(p, 'st' + (i === cur ? ' here' : i < cur ? ' past' : ''), '<i></i><span>' + p.n + '</span>'));
   });
   foot.appendChild(strip);

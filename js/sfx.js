@@ -75,7 +75,7 @@
   };
 
   var btn = document.createElement('button');
-  btn.className = 'sound-toggle';
+  btn.className = 'sound-toggle' + (/(^| )flow-/.test(document.documentElement.className) ? ' inline' : '');
   btn.type = 'button';
   function paint() {
     btn.textContent = '[ sound: ' + (on ? 'on' : 'off') + ' ]';

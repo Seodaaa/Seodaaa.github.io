@@ -3,6 +3,7 @@
 /* ---------- left rail, wide screens only ---------- */
 .flow-rail { display: none; position: fixed; left: 26px; top: 50%; transform: translateY(-50%); z-index: 40; flex-direction: column; align-items: flex-start; font-size: 11px; letter-spacing: .08em; }
 @media (min-width: 1260px) { .flow-rail { display: flex; } }
+.flow-rail .item { position: relative; display: block; width: fit-content; }
 .flow-rail .stop { position: relative; display: flex; align-items: center; gap: 10px; height: 14px; text-decoration: none; color: var(--soft); }
 .flow-rail .stop:hover { color: var(--ink); }
 .flow-rail .pt { width: 13px; height: 13px; border: 1px solid var(--soft); border-radius: 50%; background: var(--paper); flex: none; transition: background-color .3s, border-color .3s; }
@@ -42,3 +43,18 @@ footer.flow .pn b { font-size: 17px; font-weight: 600; }
 .sound-toggle { position: fixed; left: 18px; bottom: 14px; z-index: 45; background: none; border: 0; padding: 8px 4px; font-size: 11px; letter-spacing: .06em; color: var(--soft); cursor: pointer; }
 .sound-toggle:hover { color: var(--ink); }
 .sound-toggle[aria-pressed="true"] { color: var(--ink); }
+
+/* the work stop opens a small menu: work, Steam, streaming */
+.flow-rail .menu { display: none; position: absolute; left: 100%; top: -9px; margin: 0; padding: 0 0 0 8px; list-style: none; }
+.flow-rail .item:hover .menu, .flow-rail .item:focus-within .menu { display: block; }
+.flow-rail .menu li { background: var(--paper); border: 1px solid var(--line); border-bottom: 0; }
+.flow-rail .menu li:last-child { border-bottom: 1px solid var(--line); }
+.flow-rail .menu a { display: flex; gap: 10px; align-items: baseline; white-space: nowrap; padding: 7px 12px; min-width: 150px; text-decoration: none; color: var(--muted); font-size: 12px; letter-spacing: .04em; }
+.flow-rail .menu a em { font-style: normal; color: var(--soft); font-size: 10px; min-width: 26px; }
+.flow-rail .menu a:hover, .flow-rail .menu a.on { color: var(--ink); }
+.flow-rail .menu a.on em { color: var(--ink); }
+
+/* where the page is full-width the label would sit on text, so it rests under the footer instead; wide screens have room in the gutter */
+.sound-toggle.inline { position: static; display: block; width: 100%; max-width: 820px; margin: -56px auto 40px; padding: 8px 24px; text-align: left; }
+html.flow-about .sound-toggle.inline { max-width: 1120px; padding-left: 32px; }
+@media (min-width: 1260px) { .sound-toggle.inline { position: fixed; left: 18px; bottom: 14px; width: auto; max-width: none; margin: 0; padding: 8px 4px; } html.flow-about .sound-toggle.inline { padding-left: 4px; max-width: none; } }
