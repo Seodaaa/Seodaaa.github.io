@@ -16,14 +16,18 @@
     }
     // first pull: the light flickers but stays on. second pull: lights out, and the bulb drops.
     var flickered = false, bulb = null;
+    function sfx(n) { try { window.__sfx && window.__sfx.play(n); } catch (e) {} }
     function toggle() {
+      sfx('tick');
       if (root.dataset.theme === 'dark') {
+        sfx('thunk');
         setTheme(false);
         if (bulb) { var old = bulb; bulb = null; old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: 'forwards' }).onfinish = function () { old.remove(); }; }
         return;
       }
       if (!flickered) {
         flickered = true;
+        sfx('buzz');
         flashEl.animate(
           [{ opacity: 0 }, { opacity: .85, offset: .12 }, { opacity: 0, offset: .3 }, { opacity: .6, offset: .5 }, { opacity: 0 }],
           { duration: 650, easing: 'linear' });
@@ -68,7 +72,7 @@
         vy += 0.55; x += vx; y += vy;
         if (y >= floor) {
           y = floor;
-          if (!b._cracked && vy > 6) { b._cracked = true; b.querySelector('.glass').setAttribute('d', BROKEN); shards(x, y, vx); }
+          if (!b._cracked && vy > 6) { b._cracked = true; b.querySelector('.glass').setAttribute('d', BROKEN); shards(x, y, vx); sfx('shatter'); }
           if (Math.abs(vy) > 1.2) { vy = -vy * 0.42; vx *= 0.85; } else { vy = 0; vx *= 0.96; }
         }
         if (x < 0) { x = 0; vx = -vx * .6; }
@@ -157,7 +161,7 @@
             q('.held').style.display = '';
             setTimeout(function () {
               crouchTo(0, 450, function () {
-                walkTo(endX, function () { w.remove(); setTheme(false); });
+                walkTo(endX, function () { w.remove(); sfx('thunk'); setTheme(false); });
               });
             }, 200);
           });
