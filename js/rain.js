@@ -10,25 +10,25 @@
     { key: 'dist', label: 'pixels your mouse has traveled',
       touch: { label: 'pixels your thumb has traveled' },
       storyTitle: 'The script that types for me',
-      storyBody: 'Why do it yourself when the mouse can move for you? I automate the tedious stuff so people can focus on growing the business, like scripts that type in hundreds of invoices, checked by an AI agent against the bank records.' },
+      storyBody: 'I automate the tedious stuff, like scripts that type in hundreds of invoices, checked by an AI agent against the bank records.' },
     { key: 'almost', label: 'times you hovered over one number without clicking it',
       touch: { label: 'times you tapped and missed a number' },
       storyTitle: 'Why people do what they do',
-      storyBody: 'Did I mention I studied psychology at UC San Diego? I try to apply it to everything I do :D' },
+      storyBody: 'I studied psychology at UC San Diego, and I try to apply it to everything I do :D' },
     { key: 'away', label: 'times you left this tab and came back',
       touch: { label: 'times you left and came back' },
       storyTitle: 'Where I’ve been',
-      storyBody: 'I’ve traveled to 40+ countries and lived in four U.S. cities: Boston, San Diego, Chicago and Houston. I like a life with change in it.',
-      storyBodyBack: ' Maybe you can bring me back to one of them too! It’d be my first time.' },
+      storyBody: 'I’ve traveled to 40+ countries and lived in four U.S. cities: Boston, San Diego, Chicago and Houston.',
+      storyBodyBack: ' Maybe you can bring me back to one of them too!' },
     { key: 'noise', label: 'numbers you clicked that weren’t about you',
       touch: { label: 'numbers you tapped that weren’t about you' },
       storyTitle: 'Bad reviews, big money',
-      storyBody: 'I kept seeing Steam reviews like “Not Recommended: There should be a disease named after this game,” from someone with 734 hours in it. And those games still made so, so much money. I love weird connections like that, so I dug into it with data. Turns out how many people reviewed a game said way more about its revenue than what they actually wrote.',
+      storyBody: 'I kept seeing Steam reviews like “Not Recommended: There should be a disease named after this game,” from someone with 734 hours in it. Those games still made so, so much money, so I dug into it with data.',
       link: { href: 'steam.html', text: 'see the project →' } },
     { key: 'still', label: 'seconds since your mouse last moved',
       touch: { label: 'seconds since you last touched the screen' },
       storyTitle: 'Always on the move',
-      storyBody: 'My mouse and my mind are always on the move! I learn fast and focus well. This is my first website, and I learned and designed every screen of it. Hope you’re liking what you see :D' }
+      storyBody: 'I learn fast and focus well. This is my first website, and I learned and designed every screen of it :D' }
   ];
   // on phones a missed tap is the same thing as tapping a number that isn't about you, so one card covers it
   if (TOUCH) STATS = STATS.filter(function (st) { return st.key !== 'almost'; });
