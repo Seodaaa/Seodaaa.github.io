@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<script>try{var t=localStorage.getItem('theme'),h=new Date().getHours();if(t==='dark'||(!t&&(h>=21||h<6)))document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/flow.css">
 <link rel="stylesheet" href="css/project.css">
@@ -172,6 +172,7 @@
 })();
 </script>
 <script src="js/flow.js"></script>
+<script src="js/visit.js"></script>
 <script src="js/cursor.js"></script>
 <script src="js/sfx.js"></script>
 <script src="js/navglide.js"></script>

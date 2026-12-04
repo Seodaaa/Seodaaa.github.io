@@ -218,10 +218,21 @@
 
   // ---------- overlays ----------
   function setDim() { rain.classList.toggle('dim', openIndex !== null || reportOpen); }
+  // [ 1 / 6 ]: the rain itself counts as the first one, so the count never starts at zero
+  var engaged = false;
+  function updateTally() {
+    var el = document.getElementById('tally');
+    if (!el) return;
+    var total = STATS.length + 1;
+    if (window.__visit) window.__visit.setTotal(total);
+    el.textContent = '[ ' + (Object.keys(opened).length + 1) + ' / ' + total + ' ]';
+  }
+  updateTally();
   function openCard(idx) {
     var key = STATS[idx].key;
     if (!firstOpened) { firstOpened = true; track('first-number/' + key, 'first number opened (' + MODE + ')'); }
-    if (!opened[key]) { opened[key] = true; track('opened/' + key, 'opened a number (' + MODE + ')'); }
+    if (!opened[key]) { opened[key] = true; track('opened/' + key, 'opened a number (' + MODE + ')'); if (window.__visit) window.__visit.found(key); updateTally(); }
+    if (!engaged) { engaged = true; document.dispatchEvent(new Event('rain:engaged')); }
     openIndex = idx; reportOpen = false;
     report.classList.remove('open'); card.classList.add('open');
     setDim(); render();

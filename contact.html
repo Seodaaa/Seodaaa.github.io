@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<script>try{var t=localStorage.getItem('theme'),h=new Date().getHours();if(t==='dark'||(!t&&(h>=21||h<6)))document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/flow.css">
 <style>
@@ -51,6 +51,14 @@
   .copy { position: absolute; right: 56px; top: 50%; transform: translateY(-50%); font-size: 12px; padding: 6px 10px; border: 1px solid var(--line); background: var(--paper); color: var(--muted); cursor: pointer; }
   .copy:hover { color: var(--ink); border-color: var(--ink); }
 
+  .receipt { width: min(320px, 100%); margin: 0; padding: 22px 20px 26px; font-size: 12px; line-height: 1.7; background: var(--paper); border: 1px solid var(--line); box-shadow: 0 1px 0 var(--line), 0 6px 0 -3px var(--paper), 0 7px 0 -3px var(--line); }
+  .receipt[hidden] { display: none; }
+  .receipt p { margin: 0; }
+  .receipt .r-top { font-weight: 600; letter-spacing: .06em; }
+  .receipt .r-sub { color: var(--soft); }
+  .receipt hr { border: 0; border-top: 1px dashed var(--soft); margin: 10px 0; }
+  .receipt .r-row { display: flex; justify-content: space-between; gap: 16px; }
+  .receipt .r-row span:last-child { text-align: right; overflow-wrap: anywhere; }
   footer.ps { display: flex; align-items: flex-end; gap: 12px; }
   footer.ps p { margin: 0; font-size: 12px; line-height: 1.6; color: var(--soft); max-width: 260px; }
   footer.ps img { width: 40px; height: auto; transform: rotate(8deg); }
@@ -106,6 +114,7 @@
         </a>
       </li>
     </ul>
+    <div class="receipt" id="receipt" hidden></div>
   </main>
 
   <footer class="ps">
@@ -126,6 +135,8 @@
   });
 })();
 </script>
+<script src="js/visit.js"></script>
+<script src="js/receipt.js"></script>
 <script src="js/cursor.js"></script>
 <script src="js/sfx.js"></script>
 <script src="js/navglide.js"></script>

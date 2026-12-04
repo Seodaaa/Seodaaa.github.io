@@ -72,7 +72,7 @@
         vy += 0.55; x += vx; y += vy;
         if (y >= floor) {
           y = floor;
-          if (!b._cracked && vy > 6) { b._cracked = true; b.querySelector('.glass').setAttribute('d', BROKEN); shards(x, y, vx); sfx('shatter'); }
+          if (!b._cracked && vy > 6) { b._cracked = true; b.querySelector('.glass').setAttribute('d', BROKEN); shards(x, y, vx); sfx('shatter'); if (window.__visit) window.__visit.bulb(); }
           if (Math.abs(vy) > 1.2) { vy = -vy * 0.42; vx *= 0.85; } else { vy = 0; vx *= 0.96; }
         }
         if (x < 0) { x = 0; vx = -vx * .6; }

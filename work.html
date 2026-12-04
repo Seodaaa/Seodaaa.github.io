@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<script>try{var t=localStorage.getItem('theme'),h=new Date().getHours();if(t==='dark'||(!t&&(h>=21||h<6)))document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/flow.css">
 <style>
@@ -35,6 +35,24 @@
   .intro h1 { margin: 0; font-size: 34px; font-weight: 600; line-height: 1.3; }
   .intro p { margin: 0; font-size: 16px; line-height: 1.7; color: var(--ink); max-width: 640px; }
 
+  /* a small demo: do the invoices by hand, or let the computer do it */
+  .try .ledger { border: 1px solid var(--ink); margin-top: 20px; }
+  .try .lh, .try .lr { display: grid; grid-template-columns: 1.2fr 1fr 1fr 28px; gap: 8px; padding: 9px 14px; font-size: 13px; }
+  .try .lh { color: var(--soft); border-bottom: 1px solid var(--line); font-size: 12px; letter-spacing: .04em; }
+  .try .lr { border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; width: 100%; font: inherit; font-size: 13px; color: var(--ink); cursor: default; }
+  .try .lr:last-child { border-bottom: 0; }
+  .try .lr .ent { color: var(--soft); }
+  .try .lr.done .ent { color: var(--ink); }
+  .try .lr .ok { color: var(--ink); opacity: 0; transition: opacity .25s; }
+  .try .lr.checked .ok { opacity: 1; }
+  .try.hand .lr:not(.done) { cursor: pointer; }
+  .try.hand .lr:not(.done):hover { background: var(--ink); color: var(--paper); }
+  .try.hand .lr:not(.done):hover .ent { color: var(--paper); }
+  .try .bar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; font-size: 13px; }
+  .try .res { color: var(--muted); }
+  .try .res b { color: var(--ink); font-weight: 600; }
+  .try .btn[disabled] { opacity: .4; cursor: default; transform: none; }
+  @media (max-width: 560px) { .try .lh, .try .lr { grid-template-columns: 1.2fr 1fr .8fr 22px; padding: 9px 10px; } }
   .sec-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--ink); padding-bottom: 12px; }
   .sec-head h2 { margin: 0; font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
   .sec-head span { font-size: 13px; color: var(--soft); }
@@ -101,6 +119,20 @@
     <p class="kicker">the normal version</p>
     <h1>Hi, I'm Skye, a business &amp; financial operations analyst.</h1>
     <p>I don't like tedious, repetitive work, so I find where automation fits in and let the computer <span class="hl"><span>do it</span></span>. That way everyone can go home on time.</p>
+  </section>
+
+  <section class="try" id="try" aria-label="a small demo">
+    <div class="sec-head"><h2>Let the computer do it.</h2><span>try</span></div>
+    <div class="ledger">
+      <div class="lh"><span>invoice</span><span>amount</span><span>entered</span><span></span></div>
+      <button type="button" class="lr" data-amt="1,284.00"><span>INV-1041</span><span>$1,284.00</span><span class="ent">—</span><span class="ok" aria-hidden="true">✓</span></button><button type="button" class="lr" data-amt="312.50"><span>INV-1042</span><span>$312.50</span><span class="ent">—</span><span class="ok" aria-hidden="true">✓</span></button><button type="button" class="lr" data-amt="8,940.00"><span>INV-1043</span><span>$8,940.00</span><span class="ent">—</span><span class="ok" aria-hidden="true">✓</span></button><button type="button" class="lr" data-amt="76.25"><span>INV-1044</span><span>$76.25</span><span class="ent">—</span><span class="ok" aria-hidden="true">✓</span></button><button type="button" class="lr" data-amt="2,150.00"><span>INV-1045</span><span>$2,150.00</span><span class="ent">—</span><span class="ok" aria-hidden="true">✓</span></button><button type="button" class="lr" data-amt="459.90"><span>INV-1046</span><span>$459.90</span><span class="ent">—</span><span class="ok" aria-hidden="true">✓</span></button><button type="button" class="lr" data-amt="13,020.00"><span>INV-1047</span><span>$13,020.00</span><span class="ent">—</span><span class="ok" aria-hidden="true">✓</span></button><button type="button" class="lr" data-amt="88.00"><span>INV-1048</span><span>$88.00</span><span class="ent">—</span><span class="ok" aria-hidden="true">✓</span></button><button type="button" class="lr" data-amt="1,730.40"><span>INV-1049</span><span>$1,730.40</span><span class="ent">—</span><span class="ok" aria-hidden="true">✓</span></button><button type="button" class="lr" data-amt="265.00"><span>INV-1050</span><span>$265.00</span><span class="ent">—</span><span class="ok" aria-hidden="true">✓</span></button><button type="button" class="lr" data-amt="5,612.75"><span>INV-1051</span><span>$5,612.75</span><span class="ent">—</span><span class="ok" aria-hidden="true">✓</span></button><button type="button" class="lr" data-amt="941.10"><span>INV-1052</span><span>$941.10</span><span class="ent">—</span><span class="ok" aria-hidden="true">✓</span></button>
+    </div>
+    <div class="bar-row">
+      <button class="btn" type="button" id="tryHand">by hand</button>
+      <button class="btn dark" type="button" id="tryPc">computer</button>
+      <button class="btn quiet" type="button" id="tryAgain" hidden>again</button>
+      <span class="res" id="tryRes" aria-live="polite"></span>
+    </div>
   </section>
 
   <section>
@@ -215,7 +247,63 @@
   </section>
 
 </div>
+<script>
+(function () {
+  var box = document.getElementById('try'); if (!box) return;
+  var rows = Array.prototype.slice.call(box.querySelectorAll('.lr'));
+  var res = document.getElementById('tryRes'), again = document.getElementById('tryAgain');
+  var hand = document.getElementById('tryHand'), pc = document.getElementById('tryPc');
+  var mode = null, t0 = 0, handTime = null, pcTime = null, entered = 0;
+  function count(path, title) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: path, title: title, event: true }); } catch (e) {} }
+  function secs(ms) { return (ms / 1000).toFixed(1) + ' s'; }
+  function summary() {
+    var parts = [];
+    if (handTime !== null) parts.push('by hand <b>' + secs(handTime) + '</b>');
+    if (pcTime !== null) parts.push('computer <b>' + secs(pcTime) + '</b>, checked against the bank');
+    res.innerHTML = parts.join(' · ');
+  }
+  function reset() {
+    rows.forEach(function (r) { r.classList.remove('done', 'checked'); r.querySelector('.ent').textContent = '—'; });
+    entered = 0; mode = null; box.classList.remove('hand'); again.hidden = true; hand.disabled = false; pc.disabled = false;
+  }
+  function enter(r) { r.classList.add('done'); r.querySelector('.ent').textContent = '$' + r.dataset.amt; entered += 1; }
+  hand.addEventListener('click', function () {
+    reset(); mode = 'hand'; box.classList.add('hand'); t0 = 0; hand.disabled = true; pc.disabled = true;
+    res.textContent = 'click each row to key it in'; count('try/hand-start', 'started the invoice demo by hand');
+  });
+  rows.forEach(function (r) {
+    r.addEventListener('click', function () {
+      if (mode !== 'hand' || r.classList.contains('done')) return;
+      if (!t0) t0 = performance.now();
+      enter(r);
+      if (entered === rows.length) {
+        handTime = performance.now() - t0; mode = null; box.classList.remove('hand'); again.hidden = false; pc.disabled = false; summary();
+        count('try/hand-done', 'finished the invoice demo by hand');
+      }
+    });
+  });
+  pc.addEventListener('click', function () {
+    reset(); mode = 'pc'; hand.disabled = true; pc.disabled = true; res.textContent = '';
+    var start = performance.now(), i = 0;
+    var typing = setInterval(function () {
+      enter(rows[i]); i += 1;
+      if (i === rows.length) {
+        clearInterval(typing);
+        var j = 0, chk = setInterval(function () {
+          rows[j].classList.add('checked'); j += 1;
+          if (j === rows.length) {
+            clearInterval(chk); pcTime = performance.now() - start; mode = null; again.hidden = false; hand.disabled = false; pc.disabled = false; summary();
+            count('try/computer-done', 'ran the invoice demo on the computer');
+          }
+        }, 45);
+      }
+    }, 55);
+  });
+  again.addEventListener('click', function () { reset(); res.textContent = ''; handTime = null; pcTime = null; });
+})();
+</script>
 <script src="js/flow.js"></script>
+<script src="js/visit.js"></script>
 <script src="js/cursor.js"></script>
 <script src="js/sfx.js"></script>
 <script src="js/navglide.js"></script>

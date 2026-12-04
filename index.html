@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<script>try{var t=localStorage.getItem('theme'),h=new Date().getHours();if(t==='dark'||(!t&&(h>=21||h<6)))document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/flow.css">
 <style>
@@ -53,6 +53,9 @@
   @media (max-width: 560px) { .sound-toggle { top: 88px; left: 12px; } }
   @media (min-width: 561px) and (max-width: 1259px) { .top { padding-right: 60px; } }
   @media (min-width: 1260px) { .top { padding-right: 96px; } }
+  .tally { position: absolute; top: 92px; left: 28px; font-size: 11px; letter-spacing: .06em; color: var(--soft); pointer-events: none; transition: opacity .4s; }
+  @media (max-width: 560px) { .tally { top: 122px; left: 16px; } }
+  .piled .tally { opacity: 0; }
   .left { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
   .who { margin: 0; font-size: 13px; line-height: 1.7; color: var(--muted); background: var(--paper); padding: 4px 6px; pointer-events: auto; }
   .who a { color: var(--ink); text-underline-offset: 3px; }
@@ -153,6 +156,8 @@
     </nav>
   </header>
 
+  <span class="tally" id="tally" aria-hidden="true"></span>
+
   <footer class="bottom">
     <div class="left">
       <p class="who">business &amp; financial operations analyst.<br><a href="work.html" data-goatcounter-click="click: work (rain who)">see my work</a> · <a href="contact.html" data-goatcounter-click="click: contact (rain who)">get in touch</a></p>
@@ -238,7 +243,9 @@
 </div>
 <script src="js/intro.js"></script>
 <script src="js/pileup.js"></script>
+<script src="js/visit.js"></script>
 <script src="js/rain.js"></script>
+<script src="js/tilt.js"></script>
 <script src="js/sfx.js"></script>
 <script src="js/navglide.js"></script>
 <script src="js/chain.js"></script>

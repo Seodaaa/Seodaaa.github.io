@@ -105,3 +105,4 @@ nav a, nav button { position: relative; z-index: 1; }
 .here { z-index: 0; }
 
 @media (min-width: 561px) and (max-width: 1259px) { header.top { padding-right: 36px; } }
+@media (max-width: 560px) { header nav { padding-right: 30px; } }
