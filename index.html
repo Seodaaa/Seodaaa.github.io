@@ -45,6 +45,8 @@
 
   .bottom { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding: 24px 28px; pointer-events: none; }
   .hint { margin: 0; font-size: 15px; line-height: 1.6; background: var(--paper); padding: 4px 6px; pointer-events: auto; }
+  /* the hint owns the bottom-left here, so the sound label sits under the name instead */
+  .sound-toggle { top: 58px; bottom: auto; left: 24px; }
   .scribble { width: 56px; height: auto; transform: rotate(8deg); opacity: .9; }
 
   @keyframes fadein { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
