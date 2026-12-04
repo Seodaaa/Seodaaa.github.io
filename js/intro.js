@@ -19,7 +19,15 @@
 
   var LINES = ["let me guess, this is your 213th resume?", "let's make it more fun."];
   var timers = [];
-  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  var over = false;
+  function later(fn, ms) { timers.push(setTimeout(function () { if (!over) fn(); }, ms)); }
+  function count(path, title) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: path, title: title, event: true }); } catch (e) {} }
+  // a click or tap anywhere (except the boring link) goes straight to the rain
+  intro.addEventListener('click', function (e) {
+    if (over || e.target.closest('.skip')) return;
+    count('intro/tapped-through', 'clicked past the intro');
+    finish(0);
+  });
 
   // wrap every visible character of the résumé in its own span so letters can leave the page
   var chars = [];
@@ -174,16 +182,18 @@
 
   function play() {
     if (REDUCED) { finish(0); return; }
-    later(function () { resume.classList.add('blur'); }, 3000);
+    count('intro/played', 'intro started');
+    later(function () { resume.classList.add('blur'); }, 1800);
     var first;
-    later(function () { first = sentence(LINES[0], 0); countUp(first); }, 5200);
+    later(function () { first = sentence(LINES[0], 0); countUp(first); }, 3200);
     var second;
-    later(function () { second = morph(first, LINES[1]); }, 11200);
-    later(function () { toRain(second, 0); finish(2600); }, 14600);
+    later(function () { second = morph(first, LINES[1]); }, 8000);
+    later(function () { toRain(second, 0); finish(2600); }, 11400);
   }
 
   // the résumé fades, the overlay turns see-through so the real rain shows, then it's removed
   function finish(after) {
+    over = true;
     intro.classList.add('done');
     setTimeout(function () { intro.remove(); }, after + 1400);
   }

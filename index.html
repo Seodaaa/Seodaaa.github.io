@@ -47,6 +47,11 @@
   .hint { margin: 0; font-size: 15px; line-height: 1.6; background: var(--paper); padding: 4px 6px; pointer-events: auto; }
   /* the hint owns the bottom-left here, so the sound label sits under the name instead */
   .sound-toggle { top: 58px; bottom: auto; left: 24px; }
+  @media (max-width: 560px) { .sound-toggle { top: 88px; left: 12px; } }
+  @media (min-width: 1260px) { .top { padding-right: 96px; } }
+  .left { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .who { margin: 0; font-size: 13px; line-height: 1.7; color: var(--muted); background: var(--paper); padding: 4px 6px; pointer-events: auto; }
+  .who a { color: var(--ink); text-underline-offset: 3px; }
   .scribble { width: 56px; height: auto; transform: rotate(8deg); opacity: .9; }
 
   @keyframes fadein { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
@@ -136,13 +141,17 @@
   <header class="top">
     <span class="name">skye huang</span>
     <nav>
-      <a class="btn quiet" href="work.html">work</a>
+      <a class="btn quiet" href="work.html" data-goatcounter-click="click: work (rain nav)">work</a>
+      <a class="btn quiet" href="work.html#contact" data-goatcounter-click="click: contact (rain nav)">contact</a>
       <button class="btn quiet" type="button" id="noticeBtn">what I noticed →</button>
     </nav>
   </header>
 
   <footer class="bottom">
-    <p class="hint" id="hint">some of these numbers are <span class="hl"><span>about you</span></span>.<br>click one.</p>
+    <div class="left">
+      <p class="who">business &amp; financial operations analyst.<br><a href="work.html" data-goatcounter-click="click: work (rain who)">see my work</a> · <a href="work.html#contact" data-goatcounter-click="click: contact (rain who)">get in touch</a></p>
+      <p class="hint" id="hint">some of these numbers are <span class="hl"><span>about you</span></span>.<br>click one.</p>
+    </div>
     <img class="scribble" src="assets/scribble.png" alt="" aria-hidden="true">
   </footer>
 
