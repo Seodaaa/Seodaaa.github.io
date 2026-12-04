@@ -58,6 +58,22 @@ figure.chart figcaption { font-size: 13px; line-height: 1.6; color: var(--soft);
 .dot[aria-pressed="true"] span { background: url("../assets/highlight.png") center / 100% 100% no-repeat; padding: 0 4px; }
 .map-note { min-height: 48px; font-size: 14px; line-height: 1.6; border-top: 1px solid var(--line); padding-top: 12px; }
 
+/* "guess first" prompts; the chart they guard stays blurred until answered or skipped */
+.guess { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; border: 1px solid var(--ink); padding: 18px; margin-bottom: 24px; }
+.guess .q { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.5; max-width: 600px; }
+.guess .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.guess .opts button { font-size: 13px; padding: 9px 12px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); cursor: pointer; }
+.guess .opts button:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
+.guess .opts button:disabled { cursor: default; opacity: .55; }
+.guess .opts button.is-answer { background: var(--ink); color: var(--paper); opacity: 1; }
+.guess .opts button.is-pick { text-decoration: line-through; }
+.guess .skip { font: inherit; font-size: 13px; color: var(--muted); background: none; border: 0; padding: 4px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.guess .res { margin: 0; font-size: 14px; line-height: 1.6; }
+.guess[hidden] { display: none; }
+.gated { filter: blur(7px); opacity: .5; pointer-events: none; user-select: none; }
+figure.chart, .bars, .cols { transition: filter .6s ease, opacity .6s ease; }
+@media print { .guess { display: none; } .gated { filter: none; opacity: 1; } }
+
 .limits { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.65; color: var(--ink); }
 
 .links { display: flex; flex-wrap: wrap; gap: 12px; }

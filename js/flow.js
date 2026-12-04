@@ -94,4 +94,18 @@
   pn.appendChild(next ? link(next, 'next', '<small>' + next.n + ' →</small><b>' + next.t + '</b>') : document.createElement('span'));
   foot.appendChild(pn);
   document.body.appendChild(foot);
+
+  // count how people move along the path: flow/<next|prev|rail|strip>/<from>><to>
+  function stub(h) { return (h || '').replace('.html', '').replace('work#contact', 'say-hi'); }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('footer.flow a, nav.flow-rail a');
+    if (!a) return;
+    var kind = a.classList.contains('next') ? 'next' : a.classList.contains('prev') ? 'prev'
+      : a.closest('footer.flow') ? 'strip' : 'rail';
+    var to = stub((a.getAttribute('href') || ''));
+    try {
+      if (window.goatcounter && window.goatcounter.count)
+        window.goatcounter.count({ path: 'flow/' + kind + '/' + file.replace('.html', '') + '>' + to, title: 'path ' + kind, event: true });
+    } catch (err) {}
+  });
 })();

@@ -87,6 +87,7 @@
     on = !on;
     try { localStorage.setItem('sound', on ? 'on' : 'off'); } catch (e) {}
     paint();
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'sound/' + (on ? 'on' : 'off'), title: 'sound ' + (on ? 'on' : 'off'), event: true }); } catch (e) {}
     if (on) { try { if (ensure()) S.tick(); } catch (e) {} }
   });
   document.body.appendChild(btn);

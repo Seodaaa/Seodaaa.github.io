@@ -57,7 +57,17 @@
 
   <section>
     <div class="sec-head"><h2>what explains revenue</h2><span>02</span></div>
-    <figure class="chart">
+    <div class="guess" data-guess="steam-signal" data-gate="#fig-signal" data-answer="volume" data-right="Right. Review volume." data-wrong="Not quite. It was review volume.">
+      <p class="q">Guess first: which signal explains a publisher's revenue best?</p>
+      <div class="opts">
+        <button type="button" data-v="score">review score</button>
+        <button type="button" data-v="volume">review volume</button>
+        <button type="button" data-v="engagement">player engagement</button>
+      </div>
+      <button type="button" class="skip">just show me</button>
+      <p class="res" aria-live="polite" hidden></p>
+    </div>
+    <figure class="chart" id="fig-signal">
       <h3>Share of publisher revenue each signal explains</h3>
       <div class="bars" id="r2bars">
         <div class="bar-row"><span>review score</span><div class="bar-track"><div class="bar-fill" data-w="2.2"></div><span class="bar-val" data-left="2.2">0.3%</span></div></div>
@@ -71,7 +81,18 @@
 
   <section>
     <div class="sec-head"><h2>reach vs. engagement</h2><span>03</span></div>
-    <figure class="chart">
+    <div class="guess" data-guess="steam-gap" data-gate="#fig-reach" data-answer="5" data-right="Right. About 5×." data-wrong="Not quite. It was about 5×.">
+      <p class="q">Guess: how much more do publishers behind the most-reviewed games earn than those behind the least-reviewed?</p>
+      <div class="opts">
+        <button type="button" data-v="1.5">about 1.5×</button>
+        <button type="button" data-v="2">about 2×</button>
+        <button type="button" data-v="5">about 5×</button>
+        <button type="button" data-v="10">about 10×</button>
+      </div>
+      <button type="button" class="skip">just show me</button>
+      <p class="res" aria-live="polite" hidden></p>
+    </div>
+    <figure class="chart" id="fig-reach">
       <h3 id="colTitle">Typical publisher revenue, by how many reviews a game has</h3>
       <div class="toggle" role="group" aria-label="Group games by">
         <button type="button" aria-pressed="true" data-set="volume">by review volume</button>
@@ -107,11 +128,16 @@
   </section>
 
 </div>
+<script src="js/guess.js"></script>
 <script>
 (function () {
   // R² bars grow in on load
+  function whenReady(id, fn) {
+    if (!window.__guessOn || !document.querySelector('[data-guess="' + id + '"]')) { fn(); return; }
+    document.addEventListener('guess:reveal', function (e) { if (e.detail.id === id) fn(); });
+  }
   var bars = document.querySelectorAll('#r2bars .bar-row');
-  requestAnimationFrame(function () {
+  function growBars() { requestAnimationFrame(function () {
     bars.forEach(function (row) {
       var f = row.querySelector('.bar-fill'), v = row.querySelector('.bar-val');
       f.style.width = f.dataset.w + '%';
@@ -123,7 +149,8 @@
         v.style.left = 'calc(' + v.dataset.left + '% + 8px)';
       }
     });
-  });
+  }); }
+  whenReady('steam-signal', growBars);
 
   // typical (geometric-mean) publisher revenue by quartile, in $ millions, from the notebook
   var DATA = {
@@ -151,7 +178,7 @@
   document.querySelectorAll('.toggle button').forEach(function (b) {
     b.addEventListener('click', function () { show(b.dataset.set); });
   });
-  show('volume');
+  whenReady('steam-gap', function () { show('volume'); });
 })();
 </script>
 <script src="js/flow.js"></script>

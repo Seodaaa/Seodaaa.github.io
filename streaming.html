@@ -75,7 +75,19 @@
 
   <section>
     <div class="sec-head"><h2>exclusivity</h2><span>03</span></div>
-    <figure class="chart">
+    <div class="guess" data-guess="streaming-exclusive" data-gate="#fig-ex" data-answer="max" data-right="Right. Max, at 88%." data-wrong="Not quite. It was Max, at 88%.">
+      <p class="q">Guess first: which platform has the biggest share of titles you can't find anywhere else?</p>
+      <div class="opts">
+        <button type="button" data-v="netflix">Netflix</button>
+        <button type="button" data-v="hulu">Hulu</button>
+        <button type="button" data-v="max">Max</button>
+        <button type="button" data-v="peacock">Peacock</button>
+        <button type="button" data-v="prime">Prime Video</button>
+      </div>
+      <button type="button" class="skip">just show me</button>
+      <p class="res" aria-live="polite" hidden></p>
+    </div>
+    <figure class="chart" id="fig-ex">
       <h3>Share of each catalog found on no other platform</h3>
       <div class="bars" id="exBars">
         <div class="bar-row"><span>Max</span><div class="bar-track"><div class="bar-fill" data-w="87.5"></div><span class="bar-val" data-left="87.5">88%</span></div></div>
@@ -107,6 +119,7 @@
   </section>
 
 </div>
+<script src="js/guess.js"></script>
 <script>
 (function () {
   // medians per platform from Cleaned_dataset.csv
@@ -137,8 +150,12 @@
     return b;
   });
 
+  function whenReady(id, fn) {
+    if (!window.__guessOn || !document.querySelector('[data-guess="' + id + '"]')) { fn(); return; }
+    document.addEventListener('guess:reveal', function (e) { if (e.detail.id === id) fn(); });
+  }
   var rows = document.querySelectorAll('#exBars .bar-row');
-  requestAnimationFrame(function () {
+  function growBars() { requestAnimationFrame(function () {
     rows.forEach(function (row) {
       var f = row.querySelector('.bar-fill'), v = row.querySelector('.bar-val');
       f.style.width = f.dataset.w + '%';
@@ -150,7 +167,8 @@
         v.style.left = 'calc(' + v.dataset.left + '% + 8px)';
       }
     });
-  });
+  }); }
+  whenReady('streaming-exclusive', growBars);
 })();
 </script>
 <script src="js/flow.js"></script>
