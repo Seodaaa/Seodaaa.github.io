@@ -24,12 +24,16 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/flow.css">
 <style>
-  header { display: flex; justify-content: space-between; align-items: baseline; padding: 26px 32px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 32px; font-size: 14px; }
   header a { text-decoration: none; }
-  header .name { font-weight: 600; }
-  header nav { display: flex; gap: 22px; color: var(--soft); }
-  header nav a { color: var(--soft); }
+  header .name { font-weight: 600; letter-spacing: .04em; }
+  header nav { display: flex; flex-wrap: wrap; gap: 8px; }
+  header nav a, header nav .here { padding: 10px 12px; }
+  header nav a { color: var(--muted); }
   header nav a:hover { color: var(--ink); }
+  header nav .here { color: var(--ink); }
+  @media (min-width: 561px) and (max-width: 1259px) { header { padding-right: 60px; } }
+  @media (min-width: 1260px) { header { padding-right: 96px; } }
 
   main { max-width: 1120px; margin: 0 auto; padding: 40px 32px 160px; }
   .label { font-size: 11px; letter-spacing: .1em; color: var(--soft); text-transform: uppercase; }
@@ -101,8 +105,8 @@
 </head>
 <body>
 <header>
-  <a class="name" href="index.html">Skye Huang</a>
-  <nav><a href="index.html">the rain</a><a href="about.html" aria-current="page" style="color:var(--ink)">me</a><a href="work.html">work</a><a href="mailto:jyhuang.skye@gmail.com">contact</a></nav>
+  <a class="name" href="index.html">skye huang</a>
+  <nav><a href="index.html">the rain</a><span class="here hl" aria-current="page"><span>me</span></span><a href="work.html">work</a><a href="mailto:jyhuang.skye@gmail.com">contact</a></nav>
 </header>
 
 <main>

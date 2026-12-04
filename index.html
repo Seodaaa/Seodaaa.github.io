@@ -41,7 +41,10 @@
   .top { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 24px 28px; pointer-events: none; }
   .top > * { pointer-events: auto; }
   .name { font-size: 14px; font-weight: 600; letter-spacing: 0.04em; }
-  .top nav { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+  .top nav { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; font-size: 14px; }
+  .top nav a, .top nav .here, .top nav button { padding: 10px 12px; text-decoration: none; font: inherit; }
+  .top nav a, .top nav button { color: var(--muted); background: none; border: 0; cursor: pointer; }
+  .top nav a:hover, .top nav button:hover { color: var(--ink); }
 
   .bottom { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding: 24px 28px; pointer-events: none; }
   .hint { margin: 0; font-size: 15px; line-height: 1.6; background: var(--paper); padding: 4px 6px; pointer-events: auto; }
@@ -142,10 +145,11 @@
   <header class="top">
     <span class="name">skye huang</span>
     <nav>
-      <a class="btn quiet" href="about.html" data-goatcounter-click="click: me (rain nav)">me</a>
-      <a class="btn quiet" href="work.html" data-goatcounter-click="click: work (rain nav)">work</a>
-      <a class="btn quiet" href="contact.html" data-goatcounter-click="click: contact (rain nav)">contact</a>
-      <button class="btn quiet" type="button" id="noticeBtn">what I noticed →</button>
+      <span class="here hl" aria-current="page"><span>the rain</span></span>
+      <a href="about.html" data-goatcounter-click="click: me (rain nav)">me</a>
+      <a href="work.html" data-goatcounter-click="click: work (rain nav)">work</a>
+      <a href="contact.html" data-goatcounter-click="click: contact (rain nav)">contact</a>
+      <button type="button" id="noticeBtn">what I noticed →</button>
     </nav>
   </header>
 

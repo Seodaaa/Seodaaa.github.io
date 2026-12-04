@@ -4,6 +4,7 @@ header.top { display: flex; flex-wrap: wrap; justify-content: space-between; ali
 .name { font-size: 14px; font-weight: 600; letter-spacing: 0.04em; text-decoration: none; }
 header nav { display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; }
 header nav a { padding: 10px 12px; text-decoration: none; color: var(--muted); }
+header nav .here { padding: 10px 12px; text-decoration: none; }
 
 .intro { display: flex; flex-direction: column; gap: 18px; }
 .intro h1 { margin: 0; font-size: 34px; font-weight: 600; line-height: 1.3; }
