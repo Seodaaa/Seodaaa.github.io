@@ -24,23 +24,45 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/flow.css">
 <style>
-  .page { max-width: 820px; margin: 0 auto; padding: 24px 24px 96px; display: flex; flex-direction: column; gap: 72px; }
+  .page { max-width: 820px; margin: 0 auto; padding: 24px 24px 72px; display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
   header.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
   .name { font-size: 14px; font-weight: 600; letter-spacing: 0.04em; text-decoration: none; }
   header nav { display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; }
   header nav a, header nav .here { padding: 10px 12px; text-decoration: none; }
   header nav a { color: var(--muted); }
-  #contact { border-top: 1px solid var(--ink); padding-top: 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; }
-  #contact h2 { margin: 0; font-size: 28px; font-weight: 600; }
-  .contact-left { display: flex; flex-direction: column; gap: 16px; }
-  .contact-left .row { display: flex; flex-wrap: wrap; gap: 12px; }
-  .contact-left p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink); }
-  .ps { display: flex; align-items: flex-end; gap: 12px; }
-  .ps p { margin: 0; font-size: 12px; line-height: 1.6; color: var(--soft); max-width: 220px; text-align: right; }
-  .ps img { width: 48px; height: auto; transform: rotate(8deg); }
-  .page { min-height: 100vh; min-height: 100dvh; }
-  #contact { margin: auto 0; }
-  @media (max-width: 560px) { .page { gap: 56px; } }
+
+  main { margin: auto 0; padding: 72px 0 40px; display: flex; flex-direction: column; gap: 40px; }
+  .label { margin: 0; font-size: 13px; color: var(--soft); letter-spacing: .04em; }
+  .label b { color: var(--ink); font-weight: 600; margin-right: 8px; }
+  h1 { margin: 0; font-size: clamp(56px, 11vw, 112px); line-height: .95; font-weight: 600; letter-spacing: -.02em; }
+  .lead { margin: 0; font-size: 15px; line-height: 1.7; color: var(--muted); max-width: 46ch; }
+
+  .ways { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .ways li { border-bottom: 1px solid var(--line); position: relative; }
+  .ways li:last-child { border-bottom: 1px solid var(--ink); }
+  .way { display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: baseline; padding: 22px 8px; text-decoration: none; color: var(--ink); transition: background .2s ease, color .2s ease, padding .2s ease; }
+  .way .n { font-size: 13px; color: var(--soft); }
+  .way .t { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .way .t b { font-size: 22px; font-weight: 600; overflow-wrap: anywhere; }
+  .way .t span { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .way .go { font-size: 18px; transition: transform .2s ease; }
+  .way:hover, .way:focus-visible { background: var(--ink); color: var(--paper); padding-left: 16px; padding-right: 16px; }
+  .way:hover .n, .way:hover .t span, .way:focus-visible .n, .way:focus-visible .t span { color: var(--paper); opacity: .7; }
+  .way:hover .go { transform: translateX(4px); }
+  .copy { position: absolute; right: 56px; top: 50%; transform: translateY(-50%); font-size: 12px; padding: 6px 10px; border: 1px solid var(--line); background: var(--paper); color: var(--muted); cursor: pointer; }
+  .copy:hover { color: var(--ink); border-color: var(--ink); }
+
+  footer.ps { display: flex; align-items: flex-end; gap: 12px; }
+  footer.ps p { margin: 0; font-size: 12px; line-height: 1.6; color: var(--soft); max-width: 260px; }
+  footer.ps img { width: 40px; height: auto; transform: rotate(8deg); }
+
+  @media (max-width: 560px) {
+    .page { padding-bottom: 104px; }
+    main { padding-top: 48px; gap: 32px; }
+    .way { grid-template-columns: 36px 1fr auto; padding: 18px 4px; }
+    .way .t b { font-size: 18px; }
+    .copy { position: static; transform: none; margin: 0 0 14px 40px; }
+  }
 </style>
 <script data-goatcounter="https://seoda.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -57,22 +79,55 @@
     </nav>
   </header>
 
-  <section id="contact">
-    <div class="contact-left">
-      <h2>Say hi.</h2>
-      <div class="row">
-        <a class="btn dark" href="mailto:jyhuang.skye@gmail.com" data-goatcounter-click="click: email (contact.html)">email</a>
-        <a class="btn" href="https://www.linkedin.com/in/jingyi-huang-749977227/" data-goatcounter-click="click: linkedin (contact.html)" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
-      <p>Want my resume? Email me and I'll send one <span class="hl"><span>tailored to your team</span></span>.</p>
-    </div>
-    <div class="ps">
-      <p>p.s. this page doesn't notice anything about you. <a href="index.html">the rain</a> does, a little.</p>
-      <img src="assets/scribble.png" alt="" aria-hidden="true">
-    </div>
-  </section>
+  <main>
+    <p class="label"><b>[04]</b>say hi</p>
+    <h1>Say hi.</h1>
+    <p class="lead">Somewhere automation and data sit together is where I want to be. If that sounds like your team, write me.</p>
+
+    <ul class="ways">
+      <li>
+        <a class="way" href="mailto:jyhuang.skye@gmail.com" data-goatcounter-click="click: email (contact.html)">
+          <span class="n">01</span>
+          <span class="t"><b>email</b><span>jyhuang.skye@gmail.com</span></span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+        <button class="copy" type="button" id="copyBtn">copy</button>
+      </li>
+      <li>
+        <a class="way" href="https://www.linkedin.com/in/jingyi-huang-749977227/" target="_blank" rel="noopener" data-goatcounter-click="click: linkedin (contact.html)">
+          <span class="n">02</span>
+          <span class="t"><b>LinkedIn</b><span>my profile</span></span>
+          <span class="go" aria-hidden="true">↗</span>
+        </a>
+      </li>
+      <li>
+        <a class="way" href="mailto:jyhuang.skye@gmail.com?subject=Resume%20request" data-goatcounter-click="click: resume request (contact.html)">
+          <span class="n">03</span>
+          <span class="t"><b>resume</b><span>Email me and I'll send one tailored to your team.</span></span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      </li>
+    </ul>
+  </main>
+
+  <footer class="ps">
+    <p>p.s. this page doesn't notice anything about you. <a href="index.html">the rain</a> does, a little.</p>
+    <img src="assets/scribble.png" alt="" aria-hidden="true">
+  </footer>
 
 </div>
+<script>
+(function () {
+  var b = document.getElementById('copyBtn');
+  if (!b) return;
+  b.addEventListener('click', function () {
+    var done = function () { b.textContent = 'copied'; setTimeout(function () { b.textContent = 'copy'; }, 1600); };
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'click: copy email (contact.html)', title: 'copied email', event: true }); } catch (e) {}
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText('jyhuang.skye@gmail.com').then(done, function () { b.textContent = 'jyhuang.skye@gmail.com'; });
+    else b.textContent = 'jyhuang.skye@gmail.com';
+  });
+})();
+</script>
 <script src="js/cursor.js"></script>
 <script src="js/sfx.js"></script>
 <script src="js/chain.js"></script>
