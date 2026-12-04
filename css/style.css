@@ -93,3 +93,13 @@ html, body { transition: background-color .5s, color .5s; }
 /* the chain lives in the right-hand edge so it never sits on top of content; wide screens have a gutter for it */
 @media (min-width: 1260px) { .chain { right: 48px; } }
 html[data-theme="dark"] .hl::before, html[data-theme="dark"] .dot[aria-pressed="true"] span { opacity: .45; }
+
+/* the nav highlight is its own element so it can glide from one page to the next */
+.here { position: relative; display: inline-block; }
+.here .bar { position: absolute; left: -5px; right: -5px; top: 14%; bottom: 4%; background: url("../assets/highlight.png") center / 100% 100% no-repeat; z-index: 0; }
+.here > span { position: relative; z-index: 1; }
+html[data-theme="dark"] .here .bar { opacity: .45; }
+
+/* nav links sit above the sliding highlight while it moves between them */
+nav a, nav button { position: relative; z-index: 1; }
+.here { z-index: 0; }
