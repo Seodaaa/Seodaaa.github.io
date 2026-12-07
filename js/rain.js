@@ -10,25 +10,25 @@
     { key: 'dist', label: 'pixels your mouse has traveled',
       touch: { label: 'pixels your thumb has traveled' },
       storyTitle: 'The script that types for me',
-      storyBody: 'I automate the tedious stuff, like scripts that type in hundreds of invoices, checked by an AI agent against the bank records.' },
+      storyBody: 'All that moving around is exactly what I’d rather a script do. I automate the tedious stuff, like scripts that type in hundreds of invoices, checked by an AI agent against the bank records.' },
     { key: 'almost', label: 'times you hovered over one number without clicking it',
       touch: { label: 'times you tapped and missed a number' },
       storyTitle: 'Why people do what they do',
-      storyBody: 'I studied psychology at UC San Diego, and I try to apply it to everything I do :D' },
+      storyBody: 'Hovering without clicking says a lot about a person. I studied psychology at UC San Diego, and I try to apply it to everything I do :D' },
     { key: 'away', label: 'times you left this tab and came back',
       touch: { label: 'times you left and came back' },
       storyTitle: 'Where I’ve been',
-      storyBody: 'I’ve traveled to 40+ countries and lived in four U.S. cities: Boston, San Diego, Chicago and Houston.',
+      storyBody: 'I leave and come back a lot, too. I’ve traveled to 40+ countries and lived in four U.S. cities: Boston, San Diego, Chicago and Houston.',
       storyBodyBack: ' Maybe you can bring me back to one of them too!' },
     { key: 'noise', label: 'numbers you clicked that weren’t about you',
       touch: { label: 'numbers you tapped that weren’t about you' },
       storyTitle: 'Bad reviews, big money',
-      storyBody: 'I kept seeing Steam reviews like “Not Recommended: There should be a disease named after this game,” from someone with 734 hours in it. Those games still made so, so much money, so I dug into it with data.',
+      storyBody: 'Most of what’s on a screen is noise, and I like finding the part that isn’t. I kept seeing Steam reviews like “Not Recommended: There should be a disease named after this game,” from someone with 734 hours in it. Those games still made so, so much money, so I dug into it with data.',
       link: { href: 'steam.html', text: 'see the project →' } },
     { key: 'still', label: 'seconds since your mouse last moved',
       touch: { label: 'seconds since you last touched the screen' },
       storyTitle: 'Always on the move',
-      storyBody: 'I learn fast and focus well. This is my first website, and I learned and designed every screen of it :D' }
+      storyBody: 'Sitting still isn’t really my thing. I learn fast and focus well. This is my first website, and I learned and designed every screen of it :D' }
   ];
   // on phones a missed tap is the same thing as tapping a number that isn't about you, so one card covers it
   if (TOUCH) STATS = STATS.filter(function (st) { return st.key !== 'almost'; });
