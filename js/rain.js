@@ -195,6 +195,10 @@
   // Only counts *that* something happened (e.g. "opened: dist"). No mouse paths, no personal data.
   var MODE = TOUCH ? 'touch' : 'mouse';
   var opened = {}, firstOpened = false, sentLeave = false;
+  // anonymous timing counts (see ANALYTICS.md): bucketed, never exact
+  function mxEv(p, t) { try { if (window.__mx) window.__mx.ev(p, t); } catch (e) {} }
+  function mxBucket(s) { try { return window.__mx.timeBucket(s == null ? window.__mx.since() : s); } catch (e) { return 'unknown'; } }
+  var cardOpenedAt = 0;
   function track(path, title) {
     try {
       if (window.goatcounter && window.goatcounter.count) {
@@ -207,6 +211,7 @@
       sentLeave = true;
       track('found-before-leaving/' + Object.keys(opened).length + '-of-' + STATS.length,
             'numbers opened before leaving (' + MODE + ')');
+      mxEv('rain/left/' + Object.keys(opened).length + '-opened/' + mxBucket(), 'left the rain after ' + mxBucket() + ' with ' + Object.keys(opened).length + ' opened');
     }
   });
   document.getElementById('boringLink').addEventListener('click', function () {
@@ -230,8 +235,13 @@
   updateTally();
   function openCard(idx) {
     var key = STATS[idx].key;
-    if (!firstOpened) { firstOpened = true; track('first-number/' + key, 'first number opened (' + MODE + ')'); }
-    if (!opened[key]) { opened[key] = true; track('opened/' + key, 'opened a number (' + MODE + ')'); if (window.__visit) window.__visit.found(key); updateTally(); }
+    if (!firstOpened) { firstOpened = true; track('first-number/' + key, 'first number opened (' + MODE + ')'); mxEv('rain/first-click-after/' + mxBucket(), 'first number opened after ' + mxBucket()); }
+    if (!opened[key]) {
+      opened[key] = true; track('opened/' + key, 'opened a number (' + MODE + ')'); if (window.__visit) window.__visit.found(key); updateTally();
+      mxEv('rain/order/' + Object.keys(opened).length + '/' + key, 'number ' + key + ' was opened ' + Object.keys(opened).length + 'th');
+      if (!TOUCH) { var hv = hovers[idx] || 0; mxEv('rain/approaches/' + key + '/' + (hv <= 1 ? '1' : hv === 2 ? '2' : '3-plus'), 'mouse went to ' + key + ' ' + hv + ' times before the click'); }
+    }
+    cardOpenedAt = Date.now();
     if (!engaged) { engaged = true; document.dispatchEvent(new Event('rain:engaged')); }
     openIndex = idx; reportOpen = false;
     report.classList.remove('open'); card.classList.add('open');
@@ -248,6 +258,8 @@
     report.querySelector('[data-close]').focus({ preventScroll: true });
   }
   function closeAll() {
+    if (openIndex !== null && cardOpenedAt) { mxEv('rain/read/' + STATS[openIndex].key + '/' + mxBucket((Date.now() - cardOpenedAt) / 1000), 'card ' + STATS[openIndex].key + ' stayed open ' + mxBucket((Date.now() - cardOpenedAt) / 1000)); }
+    cardOpenedAt = 0;
     openIndex = null; reportOpen = false;
     card.classList.remove('open'); report.classList.remove('open');
     setDim();
@@ -258,6 +270,7 @@
   function pileUp() {
     piled = true;
     track('pile/started', 'all numbers found, pile-up started (' + MODE + ')');
+    mxEv('rain/all-found-after/' + mxBucket(), 'found all numbers after ' + mxBucket());
     document.getElementById('stage').classList.add('piled');
     window.startPileup({
       stage: document.getElementById('stage'),

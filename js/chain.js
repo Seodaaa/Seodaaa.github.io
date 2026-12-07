@@ -17,16 +17,19 @@
     // first pull: the light flickers but stays on. second pull: lights out, and the bulb drops.
     var flickered = false, bulb = null;
     function sfx(n) { try { window.__sfx && window.__sfx.play(n); } catch (e) {} }
+    function mx(p, t) { try { window.__mx && window.__mx.ev(p, t); } catch (e) {} }
     function toggle() {
       sfx('tick');
       if (root.dataset.theme === 'dark') {
         sfx('thunk');
+        mx('chain/lights-back-on', 'pulled the chain to turn the lights back on');
         setTheme(false);
         if (bulb) { var old = bulb; bulb = null; old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: 'forwards' }).onfinish = function () { old.remove(); }; }
         return;
       }
       if (!flickered) {
         flickered = true;
+        mx('chain/1-flicker', 'first pull: the light flickered');
         sfx('buzz');
         flashEl.animate(
           [{ opacity: 0 }, { opacity: .85, offset: .12 }, { opacity: 0, offset: .3 }, { opacity: .6, offset: .5 }, { opacity: 0 }],
@@ -34,6 +37,7 @@
         return;
       }
       setTheme(true);
+      mx('chain/2-lights-out', 'second pull: lights out and the bulb dropped');
       dropBulb();
     }
     var GLASS = 'M17 3a13 13 0 0 0-8 23c2 2 3 4 3 7v3h10v-3c0-3 1-5 3-7A13 13 0 0 0 17 3z';
@@ -72,7 +76,7 @@
         vy += 0.55; x += vx; y += vy;
         if (y >= floor) {
           y = floor;
-          if (!b._cracked && vy > 6) { b._cracked = true; b.querySelector('.glass').setAttribute('d', BROKEN); shards(x, y, vx); sfx('shatter'); if (window.__visit) window.__visit.bulb(); }
+          if (!b._cracked && vy > 6) { b._cracked = true; b.querySelector('.glass').setAttribute('d', BROKEN); shards(x, y, vx); sfx('shatter'); mx('chain/3-bulb-broken', 'the bulb broke'); if (window.__visit) window.__visit.bulb(); }
           if (Math.abs(vy) > 1.2) { vy = -vy * 0.42; vx *= 0.85; } else { vy = 0; vx *= 0.96; }
         }
         if (x < 0) { x = 0; vx = -vx * .6; }
@@ -150,6 +154,7 @@
       walkTo(stopX, function () {
         w.classList.add('look');
         fetches++;
+        mx('chain/repair/' + Math.min(fetches, 4), 'the maintenance guy came for bulb number ' + fetches);
         var say = document.createElement('div');
         say.className = 'bubble'; say.textContent = fetches === 1 ? 'I got it.' : fetches === 2 ? 'again?' : ['seriously?', 'third bulb this week.', '*sigh*'][Math.floor(Math.random() * 3)];
         stage.appendChild(say);
