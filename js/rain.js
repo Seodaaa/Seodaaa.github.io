@@ -23,7 +23,7 @@
     { key: 'noise', label: 'numbers you clicked that weren’t about you',
       touch: { label: 'numbers you tapped that weren’t about you' },
       storyTitle: 'Bad reviews, big money',
-      storyBody: 'Most of what’s on a screen is noise, and I like finding the part that isn’t. I kept seeing Steam reviews like “Not Recommended: There should be a disease named after this game,” from someone with 734 hours in it. Those games still made so, so much money, so I dug into it with data.',
+      storyBody: 'Loud isn’t the same as important. One review said “There should be a disease named after this game,” from someone with 734 hours in it. Those games still made so much money, so I dug into the data.',
       link: { href: 'steam.html', text: 'see the project →' } },
     { key: 'still', label: 'seconds since your mouse last moved',
       touch: { label: 'seconds since you last touched the screen' },
