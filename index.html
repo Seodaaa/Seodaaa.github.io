@@ -28,6 +28,9 @@
   .stage { position: relative; height: 100vh; height: 100dvh; min-height: 560px; overflow: hidden; }
   .rain { position: absolute; inset: 0; transition: opacity .3s; }
   .rain.dim { opacity: 0.12; }
+  .lead, .bottom { transition: opacity .35s; }
+  .sound-toggle { transition: opacity .35s; }
+  .card-open .lead, .card-open .bottom, .card-open .sound-toggle { opacity: .18; }
 
   @keyframes fall { from { top: -8%; } to { top: 104%; } }
   .drop { position: absolute; animation: fall linear infinite; white-space: nowrap; }
@@ -186,7 +189,6 @@
       </div>
       <div class="row">
         <button class="btn dark" type="button" data-close>back to the rain</button>
-        <button class="btn quiet" type="button" data-report>everything I noticed →</button>
       </div>
       <a class="boring-link" id="boringLink" href="work.html">Not your thing? Just the boring stuff →</a>
     </div>

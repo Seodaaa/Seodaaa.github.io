@@ -217,7 +217,7 @@
   });
 
   // ---------- overlays ----------
-  function setDim() { rain.classList.toggle('dim', openIndex !== null || reportOpen); }
+  function setDim() { var d = openIndex !== null || reportOpen; rain.classList.toggle('dim', d); document.documentElement.classList.toggle('card-open', d); }
   // [ 0 / 5 ]: how many of the numbers this visitor has opened
   var engaged = false;
   function updateTally() {
