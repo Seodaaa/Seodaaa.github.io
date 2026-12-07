@@ -218,14 +218,14 @@
 
   // ---------- overlays ----------
   function setDim() { rain.classList.toggle('dim', openIndex !== null || reportOpen); }
-  // [ 1 / 6 ]: the rain itself counts as the first one, so the count never starts at zero
+  // [ 0 / 5 ]: how many of the numbers this visitor has opened
   var engaged = false;
   function updateTally() {
     var el = document.getElementById('tally');
     if (!el) return;
-    var total = STATS.length + 1;
+    var total = STATS.length;
     if (window.__visit) window.__visit.setTotal(total);
-    el.textContent = '[ ' + (Object.keys(opened).length + 1) + ' / ' + total + ' ]';
+    el.textContent = '[ ' + Object.keys(opened).length + ' / ' + total + ' ]';
   }
   updateTally();
   function openCard(idx) {

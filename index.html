@@ -49,13 +49,17 @@
   .bottom { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding: 24px 28px; pointer-events: none; }
   .hint { margin: 0; font-size: 15px; line-height: 1.6; padding: 4px 6px; pointer-events: auto; }
   /* the hint owns the bottom-left here, so the sound label sits under the name instead */
-  .sound-toggle { top: 58px; bottom: auto; left: 24px; }
-  @media (max-width: 560px) { .sound-toggle { top: 88px; left: 12px; } }
+  .lead { position: absolute; top: 62px; left: 22px; z-index: 5; isolation: isolate; }
+  .lead::before { content: ''; position: absolute; z-index: -1; inset: -26px -80px -48px -50px; pointer-events: none;
+    background: radial-gradient(ellipse 62% 58% at 40% 50%, var(--paper) 0%, var(--paper) 46%, transparent 100%); }
+  @media (max-width: 560px) { .lead { top: 70px; left: 10px; } }
+  /* hint, count and sound label stack at the top-left; placed under the header by the script below */
+  .sound-toggle { top: 150px; bottom: auto; right: auto; left: 28px; text-align: left; z-index: 6; }
+  @media (max-width: 560px) { .sound-toggle { left: 16px; } }
   @media (min-width: 561px) and (max-width: 1259px) { .top { padding-right: 60px; } }
   @media (min-width: 1260px) { .top { padding-right: 96px; } }
-  .tally { position: absolute; top: 92px; left: 28px; font-size: 11px; letter-spacing: .06em; color: var(--soft); pointer-events: none; transition: opacity .4s; }
-  @media (max-width: 560px) { .tally { top: 122px; left: 16px; } }
-  .piled .tally { opacity: 0; }
+  .tally { display: block; margin-top: 6px; padding: 0 6px; font-size: 11px; letter-spacing: .06em; color: var(--soft); pointer-events: none; transition: opacity .4s; }
+  .piled .lead { opacity: 0; transition: opacity .4s; pointer-events: none; }
   .left { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; position: relative; isolation: isolate; }
   /* no hard box: the rain thins out softly where the words sit */
   .left::before { content: ''; position: absolute; z-index: -1; inset: -34px -90px -30px -60px; pointer-events: none;
@@ -159,12 +163,13 @@
     </nav>
   </header>
 
-  <span class="tally" id="tally" aria-hidden="true"></span>
+  <div class="lead"><p class="hint" id="hint">some of these numbers are <span class="hl"><span>about you</span></span>.<br>click one.</p>
+    <span class="tally" id="tally" aria-hidden="true"></span>
+  </div>
 
   <footer class="bottom">
     <div class="left">
       <p class="who">business &amp; financial operations analyst.<br><a href="work.html" data-goatcounter-click="click: work (rain who)">see my work</a> · <a href="contact.html" data-goatcounter-click="click: contact (rain who)">get in touch</a></p>
-      <p class="hint" id="hint">some of these numbers are <span class="hl"><span>about you</span></span>.<br>click one.</p>
     </div>
     <img class="scribble" src="assets/scribble.png" alt="" aria-hidden="true">
   </footer>
@@ -252,5 +257,18 @@
 <script src="js/sfx.js"></script>
 <script src="js/navglide.js"></script>
 <script src="js/chain.js"></script>
+<script>
+(function () {
+  var lead = document.querySelector('.lead'), top = document.querySelector('header.top');
+  function place() {
+    if (!lead || !top) return;
+    lead.style.top = (top.getBoundingClientRect().bottom + 2) + 'px';
+    var st = document.querySelector('.sound-toggle');
+    if (st) { var r = lead.getBoundingClientRect(); st.style.top = (r.bottom + 2) + 'px'; st.style.left = (r.left + 6) + 'px'; }
+  }
+  place(); window.addEventListener('resize', place); window.addEventListener('load', place);
+  setTimeout(place, 400); setTimeout(place, 1500);
+})();
+</script>
 </body>
 </html>
