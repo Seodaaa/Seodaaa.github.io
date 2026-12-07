@@ -47,7 +47,7 @@
   .top nav a:hover, .top nav button:hover { color: var(--ink); }
 
   .bottom { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding: 24px 28px; pointer-events: none; }
-  .hint { margin: 0; font-size: 15px; line-height: 1.6; background: var(--paper); padding: 4px 6px; pointer-events: auto; }
+  .hint { margin: 0; font-size: 15px; line-height: 1.6; padding: 4px 6px; pointer-events: auto; }
   /* the hint owns the bottom-left here, so the sound label sits under the name instead */
   .sound-toggle { top: 58px; bottom: auto; left: 24px; }
   @media (max-width: 560px) { .sound-toggle { top: 88px; left: 12px; } }
@@ -56,8 +56,11 @@
   .tally { position: absolute; top: 92px; left: 28px; font-size: 11px; letter-spacing: .06em; color: var(--soft); pointer-events: none; transition: opacity .4s; }
   @media (max-width: 560px) { .tally { top: 122px; left: 16px; } }
   .piled .tally { opacity: 0; }
-  .left { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
-  .who { margin: 0; font-size: 13px; line-height: 1.7; color: var(--muted); background: var(--paper); padding: 4px 6px; pointer-events: auto; }
+  .left { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; position: relative; isolation: isolate; }
+  /* no hard box: the rain thins out softly where the words sit */
+  .left::before { content: ''; position: absolute; z-index: -1; inset: -34px -90px -30px -60px; pointer-events: none;
+    background: radial-gradient(ellipse 62% 58% at 38% 54%, var(--paper) 0%, var(--paper) 46%, transparent 100%); }
+  .who { margin: 0; font-size: 13px; line-height: 1.7; color: var(--muted); padding: 4px 6px; pointer-events: auto; }
   .who a { color: var(--ink); text-underline-offset: 3px; }
   .scribble { width: 56px; height: auto; transform: rotate(8deg); opacity: .9; }
 
