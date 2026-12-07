@@ -10,25 +10,25 @@
     { key: 'dist', label: 'pixels your mouse has traveled',
       touch: { label: 'pixels your thumb has traveled' },
       storyTitle: 'The script that types for me',
-      storyBody: 'All that moving around is exactly what I’d rather a script do. I automate the tedious stuff, like scripts that type in hundreds of invoices, checked by an AI agent against the bank records.' },
+      storyBody: 'Moving a mouse all day is what I’d rather automate. My scripts type in hundreds of invoices, checked by an AI agent.' },
     { key: 'almost', label: 'times you hovered over one number without clicking it',
       touch: { label: 'times you tapped and missed a number' },
       storyTitle: 'Why people do what they do',
-      storyBody: 'Hovering without clicking says a lot about a person. I studied psychology at UC San Diego, and I try to apply it to everything I do :D' },
+      storyBody: 'Hesitating tells me something. I studied psychology at UC San Diego, so I notice it :D' },
     { key: 'away', label: 'times you left this tab and came back',
       touch: { label: 'times you left and came back' },
       storyTitle: 'Where I’ve been',
-      storyBody: 'I leave and come back a lot, too. I’ve traveled to 40+ countries and lived in four U.S. cities: Boston, San Diego, Chicago and Houston.',
-      storyBodyBack: ' Maybe you can bring me back to one of them too!' },
+      storyBody: 'I’ve left plenty of places: 40+ countries, and Boston, San Diego, Chicago and Houston.',
+      storyBodyBack: ' Maybe you can bring me back to one!' },
     { key: 'noise', label: 'numbers you clicked that weren’t about you',
       touch: { label: 'numbers you tapped that weren’t about you' },
       storyTitle: 'Bad reviews, big money',
-      storyBody: 'Loud isn’t the same as important. One review said “There should be a disease named after this game,” from someone with 734 hours in it. Those games still made so much money, so I dug into the data.',
+      storyBody: '“There should be a disease named after this game,” said someone with 734 hours in it. It still made a fortune. I dug through the noise to see why.',
       link: { href: 'steam.html', text: 'see the project →' } },
     { key: 'still', label: 'seconds since your mouse last moved',
       touch: { label: 'seconds since you last touched the screen' },
       storyTitle: 'Always on the move',
-      storyBody: 'Sitting still isn’t really my thing. I learn fast and focus well. This is my first website, and I learned and designed every screen of it :D' }
+      storyBody: 'That’s time spent here. I learn fast and focus well, and I designed every screen of this, my first website :D' }
   ];
   // on phones a missed tap is the same thing as tapping a number that isn't about you, so one card covers it
   if (TOUCH) STATS = STATS.filter(function (st) { return st.key !== 'almost'; });
