@@ -328,7 +328,7 @@
   render();
 
   if (TOUCH) {
-    document.getElementById('hint').innerHTML = 'some of these numbers are <span class="hl"><span>about you</span></span>.<br>tap one.';
+    document.getElementById('hint').innerHTML = 'these numbers are <span class="hl"><span>learning about you</span></span>!<br>tap one to see what it noticed.';
     document.documentElement.classList.add('touch');
   }
 })();
