@@ -89,6 +89,7 @@
     }
     var data = new FormData(form);
     data.append('page', page);
+    data.append('_subject', 'skyehuang.com: note from ' + page);
     fetch('https://formspree.io/f/' + FORM_ID, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
       .then(function (r) {
         if (!r.ok) throw 0;
