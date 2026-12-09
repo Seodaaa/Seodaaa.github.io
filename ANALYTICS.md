@@ -47,3 +47,6 @@ The pull chain
 - Application links (`for/<slug>`): which companies' readers actually clicked
 
 Caveats: small numbers, some visits are bots (Linux, link-preview fetches); dwell is lost if the browser kills the tab before sending.
+
+## Feedback box (Dec 9)
+- `feedback/opened/<page>`, `feedback/sent/<page>`, `feedback/mailto/<page>` (fallback before Formspree is set up). The messages themselves go to email, not GoatCounter.
