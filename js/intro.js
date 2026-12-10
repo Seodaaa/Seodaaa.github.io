@@ -9,6 +9,13 @@
   if (seen && location.hash !== '#intro') { intro.remove(); return; }
   try { localStorage.setItem('introSeen', '1'); } catch (e) {}
 
+  // the rain page's hint waits hidden until the intro hands it over
+  var hideCss = document.createElement('style');
+  hideCss.textContent = '.intro-lead .lead{visibility:hidden}.intro-lead .sound-toggle{opacity:0}';
+  document.head.appendChild(hideCss);
+  document.documentElement.classList.add('intro-lead');
+  function showLead() { document.documentElement.classList.remove('intro-lead'); }
+
   var stage = intro;
   var resume = intro.querySelector('.resume');
   var sheet = intro.querySelector('.sheet');
@@ -188,14 +195,59 @@
     later(function () { first = sentence(LINES[0], 0); countUp(first); }, 3200);
     var second;
     later(function () { second = morph(first, LINES[1]); }, 8000);
-    later(function () { toRain(second, 0); finish(2600); }, 11400);
+    later(function () { toRain(second, 0); }, 11400);
+    later(handoff, 12300);
   }
 
   // the résumé fades, the overlay turns see-through so the real rain shows, then it's removed
   function finish(after) {
     over = true;
+    showLead();
     intro.classList.add('done');
     setTimeout(function () { intro.remove(); }, after + 1400);
+  }
+
+  // the hint ("these numbers are learning about you!" + [ 0 / 5 ]) scrambles in at the
+  // center while the rain starts behind it, then shrinks and glides into its corner
+  function scramble(el, dur) {
+    var nodes = [];
+    (function walk(n) { n.childNodes.forEach(function (c) { if (c.nodeType === 3) nodes.push({ n: c, t: c.textContent }); else walk(c); }); })(el);
+    var total = nodes.reduce(function (a, o) { return a + o.t.length; }, 0), t0 = performance.now();
+    (function tick(now) {
+      var shown = Math.floor(Math.min(1, (now - t0) / dur) * total), i = 0;
+      nodes.forEach(function (o) {
+        o.n.textContent = o.t.split('').map(function (ch) {
+          var keep = i++ < shown || !ch.trim();
+          return keep ? ch : GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+        }).join('');
+      });
+      if (shown < total) requestAnimationFrame(tick);
+    })(t0);
+  }
+
+  function handoff() {
+    over = true;
+    intro.classList.add('done');
+    var lead = document.querySelector('.lead');
+    if (!lead) { showLead(); setTimeout(function () { intro.remove(); }, 1400); return; }
+    var r = lead.getBoundingClientRect();
+    var c = lead.cloneNode(true);
+    c.querySelectorAll('[id]').forEach(function (n) { n.removeAttribute('id'); });
+    c.style.cssText = 'position:fixed;margin:0;z-index:41;pointer-events:none;transform-origin:center;' +
+      'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;visibility:visible';
+    document.body.appendChild(c);
+    var S = window.innerWidth < 560 ? 1.25 : 1.7;
+    var dx = window.innerWidth / 2 - (r.left + r.width / 2);
+    var dy = window.innerHeight * 0.44 - (r.top + r.height / 2);
+    var center = 'translate(' + dx + 'px,' + dy + 'px) scale(' + S + ')';
+    c.animate([{ transform: center, opacity: 0 }, { transform: center, opacity: 1 }], { duration: 500, fill: 'forwards' });
+    scramble(c.querySelector('.hint'), 1300);
+    setTimeout(function () {
+      var a = c.animate([{ transform: center, opacity: 1 }, { transform: 'none', opacity: 1 }],
+        { duration: 1100, easing: 'cubic-bezier(.65,0,.25,1)', fill: 'forwards' });
+      a.onfinish = function () { showLead(); c.remove(); };
+    }, 2900);
+    setTimeout(function () { intro.remove(); }, 4300);
   }
 
   function whenSeen(fn) {
