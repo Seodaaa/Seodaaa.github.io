@@ -11,7 +11,7 @@
 
   // the rain page's hint waits hidden until the intro hands it over
   var hideCss = document.createElement('style');
-  hideCss.textContent = '.intro-lead .lead{visibility:hidden}.intro-lead .sound-toggle{opacity:0}';
+  hideCss.textContent = '.hl.undrawn::before{transform:scaleX(0)}.hl.drawing::before{transform-origin:left center;transition:transform .7s cubic-bezier(.65,0,.35,1)}.intro-lead .lead{visibility:hidden}.intro-lead .sound-toggle{opacity:0}';
   document.head.appendChild(hideCss);
   document.documentElement.classList.add('intro-lead');
   function showLead() { document.documentElement.classList.remove('intro-lead'); }
@@ -241,13 +241,17 @@
     var dy = window.innerHeight * 0.44 - (r.top + r.height / 2);
     var center = 'translate(' + dx + 'px,' + dy + 'px) scale(' + S + ')';
     c.animate([{ transform: center, opacity: 0 }, { transform: center, opacity: 1 }], { duration: 500, fill: 'forwards' });
+    var hl = c.querySelector('.hl');
+    if (hl) hl.classList.add('undrawn', 'drawing');
     scramble(c.querySelector('.hint'), 1300);
+    // once the words lock in, the highlighter is drawn across
+    setTimeout(function () { if (hl) hl.classList.remove('undrawn'); }, 1900);
     setTimeout(function () {
       var a = c.animate([{ transform: center, opacity: 1 }, { transform: 'none', opacity: 1 }],
         { duration: 1100, easing: 'cubic-bezier(.65,0,.25,1)', fill: 'forwards' });
       a.onfinish = function () { showLead(); c.remove(); };
-    }, 2900);
-    setTimeout(function () { intro.remove(); }, 4300);
+    }, 3300);
+    setTimeout(function () { intro.remove(); }, 4700);
   }
 
   function whenSeen(fn) {
