@@ -2,6 +2,8 @@
 // "let me guess, this is your 213th resume?", which scrambles into "let's make it more fun."
 // and falls into the number rain. Plays on the first visit only (add #intro to the URL to see it again).
 (function () {
+  // typing #intro onto the page you're already on only changes the hash; reload so it plays
+  window.addEventListener('hashchange', function () { if (location.hash === '#intro') location.reload(); });
   var intro = document.getElementById('intro');
   if (!intro) return;
   var seen = null;
