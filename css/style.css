@@ -13,7 +13,7 @@ html, body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 a { color: var(--ink); }
@@ -106,3 +106,6 @@ nav a, nav button { position: relative; z-index: 1; }
 
 @media (min-width: 561px) and (max-width: 1259px) { header.top { padding-right: 36px; } }
 @media (max-width: 560px) { header nav { padding-right: 30px; } }
+
+/* longer reading text uses Geist (sans); numbers, labels and the rain stay Geist Mono */
+body.read p, body.read li, body.read h1, body.read h2, body.read h3 { font-family: "Geist", -apple-system, "Segoe UI", sans-serif; }

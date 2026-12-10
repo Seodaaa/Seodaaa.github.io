@@ -25,7 +25,7 @@
       dist = 0;
       var d = document.createElement('span');
       d.textContent = Math.floor(Math.random() * 10);
-      d.style.cssText = 'position:absolute;left:' + (mx + (Math.random() * 10 - 5)) + 'px;top:' + (my + 8) + 'px;font:12px "JetBrains Mono",monospace;color:var(--soft)';
+      d.style.cssText = 'position:absolute;left:' + (mx + (Math.random() * 10 - 5)) + 'px;top:' + (my + 8) + 'px;font:12px "Geist Mono",monospace;color:var(--soft)';
       layer.appendChild(d); alive++;
       d.animate([
         { transform: 'translateY(0)', opacity: 0.75 },
